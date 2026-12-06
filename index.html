@@ -520,14 +520,12 @@ function postLog() {
 function viewScripts(s) {
   const wk = weekScripts(s.t), fmt = id => (H.formats.find(f => f.id === id) || {}).name;
   const h = head("This week's scripts", 'New scripts every Sunday. Film any of them, in any order.');
-  const early = s.phase === 'unset' || s.phase === 'soon' || (s.phase === 'warmup' && s.dayNum < WARMUP_DAYS);
-  const list = early ? `<div class="card"><p class="muted">The scripts show up here on day ${WARMUP_DAYS} of your warm up.</p></div>`
-    : !wk.length ? `<div class="card"><p class="muted">This week's scripts are not up yet. They land every Sunday.</p></div>`
+  const list = !wk.length ? `<div class="card"><p class="muted">This week's scripts are not up yet. They land every Sunday.</p></div>`
     : `<div class="grid2">${wk.map((x, i) => `<button class="fcard" data-script="${esc(x.id)}">
     <div class="hd"><span><span class="num">${pad2(i + 1)}</span><span class="ttl">${esc(x.title)}</span></span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}</div>
     <div class="bd">${esc(x.hook)}<br><span class="chip">${esc(fmt(x.format) || x.format || 'Script')}</span></div>
     <div class="ft"><span>${esc(x.length || '')}</span><span class="open">Open →</span></div></button>`).join('')}</div>`;
-  return h + list + weekFormats(early ? [] : wk);
+  return h + list + weekFormats(wk);
 }
 
 // The formats behind this week's scripts, each with its example video. Falls back to every format when no script names one.
