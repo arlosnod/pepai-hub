@@ -281,7 +281,7 @@ ICON.calendar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 ICON.approval = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>';
 ICON.top = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>';
 ICON.accounts = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
-const VIEWS = [['today', 'Home'], ['calendar', 'Calendar'], ['approval', 'Approval'], ['top', 'Top videos'], ['scripts', 'Scripts'], ['formats', 'Formats'], ['guide', 'Guide'], ['accounts', 'Accounts']];
+const VIEWS = [['today', 'Home'], ['scripts', 'Scripts'], ['calendar', 'Calendar'], ['approval', 'Approval'], ['top', 'Top videos'], ['accounts', 'Accounts']];
 const none = t => `<div class="card"><p class="muted">${t}</p></div>`;
 const PAGES = {
   calendar: () => head('Calendar', 'Every day and what you posted. Tap a day to see its videos.') + (calendarCard() || none('Your calendar appears here once you have a start date.')),
@@ -362,7 +362,7 @@ function head(title, sub, pill) {
 function viewToday(s) {
   const c = H.creator, first = esc((c.name || '').split(' ')[0]), hi = 'Welcome' + (first ? ', ' + first : '');
   if (s.phase === 'unset') return head(hi, 'Your start date is being set. We will tell you in Slack.', ['info', 'Starting soon']) +
-    `<div class="card"><p class="muted">Your warm up checklist and your weekly progress will appear here once you have a start date. Meanwhile, have a look at Formats and Guide.</p></div>`;
+    `<div class="card"><p class="muted">Your warm up checklist and your weekly progress will appear here once you have a start date. Meanwhile, have a look at Scripts.</p></div>`;
   if (s.phase === 'soon') return head(hi, 'You start ' + esc(nice(c.start_date)) + '.', ['info', 'Starting soon']) +
     `<div class="card"><p class="muted">Your warm up checklist appears here that morning. Nothing to do until then.</p></div>`;
   if (s.phase === 'warmup') {
@@ -520,32 +520,25 @@ function postLog() {
 function viewScripts(s) {
   const wk = weekScripts(s.t), fmt = id => (H.formats.find(f => f.id === id) || {}).name;
   const h = head("This week's scripts", 'New scripts every Sunday. Film any of them, in any order.');
-  if (s.phase === 'unset' || s.phase === 'soon' || (s.phase === 'warmup' && s.dayNum < WARMUP_DAYS)) return h + `<div class="card"><p class="muted">The scripts show up here on day ${WARMUP_DAYS} of your warm up.</p></div>`;
-  if (!wk.length) return h + `<div class="card"><p class="muted">This week's scripts are not up yet. They land every Sunday.</p></div>`;
-  return h + `<div class="grid2">${wk.map((x, i) => `<button class="fcard" data-script="${esc(x.id)}">
+  const early = s.phase === 'unset' || s.phase === 'soon' || (s.phase === 'warmup' && s.dayNum < WARMUP_DAYS);
+  const list = early ? `<div class="card"><p class="muted">The scripts show up here on day ${WARMUP_DAYS} of your warm up.</p></div>`
+    : !wk.length ? `<div class="card"><p class="muted">This week's scripts are not up yet. They land every Sunday.</p></div>`
+    : `<div class="grid2">${wk.map((x, i) => `<button class="fcard" data-script="${esc(x.id)}">
     <div class="hd"><span><span class="num">${pad2(i + 1)}</span><span class="ttl">${esc(x.title)}</span></span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}</div>
     <div class="bd">${esc(x.hook)}<br><span class="chip">${esc(fmt(x.format) || x.format || 'Script')}</span></div>
     <div class="ft"><span>${esc(x.length || '')}</span><span class="open">Open →</span></div></button>`).join('')}</div>`;
+  return h + list + weekFormats(early ? [] : wk);
 }
 
-function viewFormats() {
-  const h = head('Formats', 'The video styles we are running. Open one to watch the example and grab hooks.');
-  if (!H.formats.length) return h + `<div class="card"><p class="muted">Formats will be added here before your first posting day.</p></div>`;
-  return h + `<div class="grid2">${H.formats.map((f, i) => { const n = lines(f.text_hooks).length + lines(f.spoken_hooks).length; return `<button class="fcard" data-format="${esc(f.id)}">
-    <div class="hd"><span><span class="num">${pad2(i + 1)}</span><span class="ttl">${esc(f.name)}</span></span>${f.status ? `<span class="badge ${/active/i.test(f.status) ? 'active' : ''}">${esc(f.status)}</span>` : ''}</div>
-    <div class="bd">${esc(f.description)}${f.tag ? `<br><span class="chip">${esc(f.tag)}</span>` : ''}</div>
-    <div class="ft"><span><b>${n}</b> hooks${safeUrl(f.video_url) ? ' · example video' : ''}</span><span class="open">Open →</span></div></button>`; }).join('')}</div>`;
-}
-
-function viewGuide() {
-  const dos = H.info.filter(x => x.type === 'do'), donts = H.info.filter(x => x.type === 'dont'), rest = H.info.filter(x => x.type !== 'do' && x.type !== 'dont' && x.type !== 'review');
-  let h = head('Guide', 'How the program works. This page is always the current version.');
-  if (!H.info.length) return h + `<div class="card"><p class="muted">The program guide will be added here.</p></div>`;
-  if (dos.length || donts.length) h += `<div class="eyebrow">Guidelines</div><div class="grid2">
-    <div class="do"><h4>Do</h4><ul>${dos.map(x => `<li>${esc(x.body || x.title)}</li>`).join('')}</ul></div>
-    <div class="dont"><h4>Don't</h4><ul>${donts.map(x => `<li>${esc(x.body || x.title)}</li>`).join('')}</ul></div></div>`;
-  if (rest.length) h += `<div class="eyebrow">Reference</div>` + rest.map(x => `<div class="card" style="margin-bottom:12px"><h2>${esc(x.title)}</h2><p class="muted" style="white-space:pre-line;color:#d4d4d8">${esc(x.body)}</p></div>`).join('');
-  return h;
+// The formats behind this week's scripts, each with its example video. Falls back to every format when no script names one.
+function weekFormats(wk) {
+  const ids = wk.map(x => x.format), used = H.formats.filter(f => ids.includes(f.id)), F = used.length ? used : H.formats;
+  const h = `<div class="eyebrow" style="margin-top:28px">This week's formats</div>`;
+  if (!F.length) return h + `<div class="card"><p class="muted">Example videos for this week's formats will be added here.</p></div>`;
+  return h + `<div class="grid2">${F.map(f => { const n = lines(f.text_hooks).length + lines(f.spoken_hooks).length; return `<div class="card fmtv">
+    <h2>${esc(f.name)}</h2>${f.description ? `<p class="muted">${esc(f.description)}</p>` : ''}${f.tag ? `<span class="chip">${esc(f.tag)}</span>` : ''}
+    ${embed(f.video_url) || '<p class="muted" style="margin-top:12px">Example video coming soon.</p>'}
+    ${n || f.script ? `<p style="margin:14px 0 0"><a href="#" data-format="${esc(f.id)}">See the hooks for this format →</a></p>` : ''}</div>`; }).join('')}</div>`;
 }
 
 function embed(url) {
@@ -585,7 +578,7 @@ function openScript(id) {
 
 function render() {
   const s = status(), c = H.creator;
-  const body = view === 'scripts' ? viewScripts(s) : view === 'formats' ? viewFormats() : view === 'guide' ? viewGuide() : PAGES[view] ? PAGES[view]() : stages() + approvalHero() + statsCard() + cycleCard() + viewToday(s) + topVideos() + bestVideos() + (ADMIN ? postLog() : '');
+  const body = view === 'scripts' ? viewScripts(s) : PAGES[view] ? PAGES[view]() : stages() + approvalHero() + statsCard() + cycleCard() + viewToday(s) + topVideos() + bestVideos() + (ADMIN ? postLog() : '');
   const at = c.instagram || c.handle;
   const navBtns = VIEWS.map(([k, l]) => `<button data-view="${k}" ${view === k ? 'aria-current="page"' : ''}>${ICON[k]}<span>${l}</span></button>`).join('');
   const mainHtml = `<div class="mobhead"><div class="logo" style="padding:0"><img src="${LOGO}" alt="Pep AI" width="87" height="24"><em>Hub</em></div><span>${esc(c.name)} · <button data-logout>Log out</button></span></div>
