@@ -110,6 +110,10 @@
   .vidrow{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
   .hook{transition:border-color .2s,background .2s,transform .2s var(--ease);display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:6px}
   .hook:hover{border-color:var(--pri);background:var(--card2)} .hook:active{transform:scale(.985)} .hook small{color:var(--fg3);font-size:11px;flex:none}
+  .hookbig{font-size:19px;line-height:1.35;font-weight:650;color:#fff;background:var(--card2);border:1px solid var(--pri);border-radius:12px;padding:16px 18px}
+  .pts{margin:10px 0 0;padding-left:22px} .pts li{margin:0 0 8px;line-height:1.45} .pts li:last-child{margin-bottom:0}
+  .rules{margin:0;padding-left:20px;color:var(--fg2);font-size:13px;line-height:1.6}
+  .brief .script{white-space:normal}
   .script{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:#e4e4e7}
   .do,.dont{border-radius:var(--r);padding:16px 18px;border:1px solid}
   .do{background:var(--ok-soft);border-color:rgba(74,222,128,.25)} .dont{background:var(--bad-soft);border-color:rgba(240,135,122,.25)}
@@ -277,14 +281,15 @@ const ICON = {
   formats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>',
   guide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2z"/></svg>',
 };
+ICON.sounds = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
 ICON.calendar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
 ICON.approval = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>';
 ICON.top = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>';
 ICON.accounts = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
-const VIEWS = [['today', 'Home'], ['scripts', 'Scripts'], ['sounds', 'Sounds'], ['calendar', 'Calendar'], ['approval', 'Approval'], ['top', 'Top videos'], ['accounts', 'Accounts']];
+const VIEWS = [['today', 'Home'], ['scripts', 'Briefs'], ['sounds', 'Sounds'], ['calendar', 'Calendar'], ['approval', 'Approval'], ['top', 'Top videos'], ['accounts', 'Accounts']];
 const none = t => `<div class="card"><p class="muted">${t}</p></div>`;
 const PAGES = {
-  sounds: () => head('Sounds', 'Sounds that are working right now, sorted by the mood of your video. Tap a name to copy it, then search it in TikTok or Instagram.') + soundBank(),
+  sounds: () => head('Sounds', 'Sounds that are working right now, sorted by the mood of your video.') + `<div class="card" style="border-color:var(--pri)"><p style="margin:0"><b>These are just the names of the sounds.</b> Nothing plays here. Tap a name to copy it, then paste it into the sound search in Instagram.</p></div>` + soundBank(),
   calendar: () => head('Calendar', 'Every day and what you posted. Tap a day to see its videos.') + (calendarCard() || none('Your calendar appears here once you have a start date.')),
   approval: () => head('Approval', 'How your batches are doing in review, and notes from your campaign manager.') + (approvalCard() || none('Your approval rating appears here after your first batch is reviewed.')) + reviewCard(),
   top: () => head('Top videos', 'The most viewed Pep AI videos from all creators. Watch what is working.') + topVideos() + bestVideos(),
@@ -365,7 +370,7 @@ function head(title, sub, pill) {
 function viewToday(s) {
   const c = H.creator, first = esc((c.name || '').split(' ')[0]), hi = 'Welcome' + (first ? ', ' + first : '');
   if (s.phase === 'unset') return head(hi, 'Your start date is being set. We will tell you in Slack.', ['info', 'Starting soon']) +
-    `<div class="card"><p class="muted">Your warm up checklist and your weekly progress will appear here once you have a start date. Meanwhile, have a look at Scripts.</p></div>`;
+    `<div class="card"><p class="muted">Your warm up checklist and your weekly progress will appear here once you have a start date. Meanwhile, have a look at Briefs.</p></div>`;
   if (s.phase === 'soon') return head(hi, 'You start ' + esc(nice(c.start_date)) + '.', ['info', 'Starting soon']) +
     `<div class="card"><p class="muted">Your warm up checklist appears here that morning. Nothing to do until then.</p></div>`;
   if (s.phase === 'warmup') {
@@ -379,7 +384,7 @@ function viewToday(s) {
   const st = s.behind > 0 ? [s.behind > s.perDay * 2 ? 'bad' : 'warn', `Behind by ${s.behind}`] : s.todayLeft === 0 ? ['ok', 'On track, done for today'] : ['info', `On track, ${s.todayLeft} to post today`];
   const wk = weekScripts(s.t), filmed = wk.filter(x => H.checks['s:' + x.id]).length;
   return head('This week', `${s.perDay} videos a day, each posted to Instagram, TikTok and Facebook.`, st) +
-    `<div class="stats">${stat('Posted this week', `${s.posted}<small> / ${s.target}</small>`, `${Math.max(0, s.target - s.posted)} to go`)}${stat('Today', `${s.perDay - s.todayLeft}<small> / ${s.perDay}</small>`, s.todayLeft ? 'Still to post' : 'Done')}${stat('Behind', String(s.behind), s.behind ? 'Catch up this week' : 'Nothing missed')}${stat('Scripts filmed', `${filmed}<small> / ${wk.length}</small>`, `Week ends ${nice(s.we)}`)}</div>
+    `<div class="stats">${stat('Posted this week', `${s.posted}<small> / ${s.target}</small>`, `${Math.max(0, s.target - s.posted)} to go`)}${stat('Today', `${s.perDay - s.todayLeft}<small> / ${s.perDay}</small>`, s.todayLeft ? 'Still to post' : 'Done')}${stat('Behind', String(s.behind), s.behind ? 'Catch up this week' : 'Nothing missed')}${stat('Briefs filmed', `${filmed}<small> / ${wk.length}</small>`, `Week ends ${nice(s.we)}`)}</div>
     <div class="bar"><i style="width:${Math.min(100, s.posted / s.target * 100)}%"></i></div>
     <div class="eyebrow">Today</div><div class="card">${s.vids.map((v, i) => slot(s.t, v, 'Video ' + (i + 1))).join('')}</div>
     ${s.missed.length ? `<div class="eyebrow">Catch up from earlier this week</div><div class="card">${s.missed.map(m => slot(m.d, m.v, nice(m.d) + ', video ' + m.v.slice(1))).join('')}</div>` : ''}`;
@@ -522,12 +527,18 @@ function postLog() {
 
 function viewScripts(s) {
   const wk = weekScripts(s.t), fmt = id => (H.formats.find(f => f.id === id) || {}).name;
-  const h = head("This week's scripts", 'New scripts every Sunday. Film any of them, in any order.');
-  const list = !wk.length ? `<div class="card"><p class="muted">This week's scripts are not up yet. They land every Sunday.</p></div>`
-    : `<div class="grid2">${wk.map((x, i) => `<button class="fcard" data-script="${esc(x.id)}">
-    <div class="hd"><span><span class="num">${pad2(i + 1)}</span><span class="ttl">${esc(x.title)}</span></span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}</div>
-    <div class="bd">${esc(x.hook)}<br><span class="chip">${esc(fmt(x.format) || x.format || 'Script')}</span></div>
-    <div class="ft"><span>${esc(x.length || '')}</span><span class="open">Open →</span></div></button>`).join('')}</div>`;
+  const h = head("This week's briefs", 'Two videos a day: one short and one long. New briefs every Sunday.');
+  // Titles look like "Day 3 short: The tiredness". Group by day so each day shows its one short and its one long.
+  const part = x => { const m = /^Day (\d+) (short|long):\s*(.*)$/i.exec(x.title || ''); return m ? { day: +m[1], kind: m[2].toLowerCase(), name: m[3] } : null; };
+  const card = (x, tag) => `<button class="fcard" data-script="${esc(x.id)}">
+    <div class="hd"><span><span class="num">${esc(tag)}</span><span class="ttl">${esc((part(x) || {}).name || x.title)}</span></span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}</div>
+    <div class="bd">${esc(x.hook)}<br><span class="chip">${esc(fmt(x.format) || x.format || 'Brief')}</span></div>
+    <div class="ft"><span>${esc(x.length || '')}</span><span class="open">Open →</span></div></button>`;
+  const days = {}; wk.forEach(x => { const p = part(x); if (p) (days[p.day] = days[p.day] || []).push(x); });
+  const loose = wk.filter(x => !part(x));
+  const list = !wk.length ? `<div class="card"><p class="muted">This week's briefs are not up yet. They land every Sunday.</p></div>`
+    : Object.keys(days).sort((a, b) => a - b).map(d => `<div class="eyebrow" style="margin-top:22px">Day ${d} · one short, one long</div><div class="grid2">${days[d].sort((a, b) => (part(a).kind === 'short' ? 0 : 1) - (part(b).kind === 'short' ? 0 : 1)).map(x => card(x, part(x).kind === 'short' ? 'Short' : 'Long')).join('')}</div>`).join('')
+      + (loose.length ? `<div class="grid2" style="margin-top:22px">${loose.map((x, i) => card(x, pad2(i + 1))).join('')}</div>` : '');
   return h + list + weekFormats(wk);
 }
 
@@ -579,14 +590,25 @@ function openFormat(id) {
 function openScript(id) {
   const x = H.scripts.find(s => s.id === id); if (!x) return;
   const f = H.formats.find(f => f.id === x.format), url = safeUrl(x.doc_url);
+  // The brief is stored as four text fields; split them into clear parts so the pop up reads top to bottom.
+  const showL = lines(x.show).filter(l => !/^Format:/i.test(l)), sl = showL.filter(l => /^Sound/i.test(l)).join(' '), sname = sl.replace(/^Sound[^:]*:\s*/i, '');
+  const sound = !sl ? '' : /none needed/i.test(sl) ? sname.charAt(0).toUpperCase() + sname.slice(1) : (/quiet/i.test(sl) ? 'Keep it quiet under your voice. ' : '') + 'Pick one: ' + sname;
+  const how = showL.filter(l => !/^Sound/i.test(l));
+  const [bodyRaw, rulesRaw] = String(x.script || '').split(/\n\s*Rules:\s*/i);
+  const bl = lines(bodyRaw), intro = bl.length && !/^•/.test(bl[0]) ? bl[0] : '', pts = bl.slice(intro ? 1 : 0).map(l => l.replace(/^•\s*/, '')).filter(l => l !== x.hook);
+  const rules = String(rulesRaw || '').split(/\.\s+/).map(r => r.replace(/\.$/, '').trim()).filter(Boolean).map(r => r.charAt(0).toUpperCase() + r.slice(1));
+  const copyBrief = [x.hook].concat(pts).join('\n');
   openModal(`<header><div><h3>${esc(x.title)}</h3><p>${esc((f && f.name) || x.format || '')}${x.length ? ' · ' + esc(x.length) : ''}</p></div><button class="x" data-close aria-label="Close">✕</button></header>
-    <div class="body">${f ? `<div class="sec">Format</div><div class="script"><b>${esc(f.name)}.</b> ${esc(f.description)}</div>${embed1(f.video_url)}` : ''}
-    ${x.hook ? `<div class="sec">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="script">${esc(x.hook)}</div>` : ''}
-    ${x.show ? `<div class="sec">Show on screen</div><div class="script">${esc(x.show)}</div>` : ''}
-    ${x.script ? `<div class="sec">Script<button data-copyall="${esc(x.script)}">Copy</button></div><div class="script">${esc(x.script)}</div>` : ''}
+    <div class="body brief">
+    ${x.hook ? `<div class="sec" style="margin-top:0">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="hookbig">${esc(x.hook)}</div>` : ''}
+    ${f ? `<div class="sec">Format</div><div class="script"><b>${esc(f.name)}</b><br><span class="muted">${esc(f.description)}</span></div>` : ''}
+    ${how.length ? `<div class="sec">How to film it</div><div class="script">${how.map(esc).join('<br>')}</div>` : ''}
+    ${pts.length || intro ? `<div class="sec">Brief<button data-copyall="${esc(copyBrief)}">Copy</button></div><div class="script">${intro ? `<span class="muted">${esc(intro)}</span>` : ''}${pts.length ? `<ol class="pts">${pts.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>` : ''}
+    ${sound ? `<div class="sec">Sound</div><div class="script">${esc(sound)}</div>` : ''}
     ${x.caption ? `<div class="sec">Caption<button data-copyall="${esc(x.caption)}">Copy</button></div><div class="script">${esc(x.caption)}</div>` : ''}
-    ${url ? `<p style="margin:16px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener">Open the full script ↗</a></p>` : ''}
-    ${f ? `<p style="margin:10px 0 0"><a href="#" data-format="${esc(f.id)}">See the ${esc(f.name)} format and example video</a></p>` : ''}
+    ${rules.length ? `<div class="sec">Rules</div><ul class="rules">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    ${f && vids(f.video_url).length ? `<div class="sec">Example of this format</div>${embed1(f.video_url).replace('<div class="sec">Example video</div>', '')}<p style="margin:12px 0 0"><a href="#" data-format="${esc(f.id)}">See all the ${esc(f.name)} examples →</a></p>` : ''}
+    ${url ? `<p style="margin:16px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener">Open the full brief ↗</a></p>` : ''}
     <div class="card" style="margin-top:18px;padding:4px 16px">${step('s:' + x.id, 'I filmed this one')}</div></div>`);
 }
 
@@ -611,10 +633,10 @@ function render() {
 // Admin: every creator on one screen. Click a row to see that creator's hub exactly as they see it.
 const mineOf = code => r => !r.creator || r.creator === code || r.creator === 'all';
 const hubOf = r => ({ creator: r, steps: ADMIN.steps, checks: r.checks, posts: r.posts || {}, auto: r.auto || [], notes: (r.notes = r.notes || {}), approval: r.approval, stats: r.stats, best: r.best, scripts: ADMIN.scripts.filter(mineOf(r.code)), formats: ADMIN.formats.filter(mineOf(r.code)), info: ADMIN.info.filter(mineOf(r.code)) });
-const AVIEWS = [['roster', 'Creators', 'today'], ['Scripts', 'Scripts', 'scripts'], ['Formats', 'Formats', 'formats'], ['Info', 'Guide', 'guide']];
+const AVIEWS = [['roster', 'Creators', 'today'], ['Scripts', 'Briefs', 'scripts'], ['Formats', 'Formats', 'formats'], ['Info', 'Guide', 'guide']];
 const TKEY = { Scripts: 'scripts', Formats: 'formats', Info: 'info' };
 const FORMS = {
-  Scripts: { label: 'script', title: 'Scripts', sub: 'Post the week\'s scripts here. Creators see them under Scripts for that week.', fields: [['title', 'Title'], ['week_start', 'Week (any day in it; saved as that week\'s Sunday)', 'date'], ['creator', 'Who sees it', 'who'], ['format', 'Format', 'format'], ['length', 'Length, for example 30 s'], ['hook', 'Hook', 'area'], ['show', 'Show on screen', 'area'], ['script', 'Script', 'area'], ['caption', 'Caption', 'area'], ['doc_url', 'Link to the full script (optional)']] },
+  Scripts: { label: 'brief', title: 'Briefs', sub: 'Post the week\'s briefs here. Creators see them under Briefs for that week.', fields: [['title', 'Title'], ['week_start', 'Week (any day in it; saved as that week\'s Sunday)', 'date'], ['creator', 'Who sees it', 'who'], ['format', 'Format', 'format'], ['length', 'Length, for example 30 s'], ['hook', 'Hook', 'area'], ['show', 'Show on screen', 'area'], ['script', 'Brief', 'area'], ['caption', 'Caption', 'area'], ['doc_url', 'Link to the full brief (optional)']] },
   Formats: { label: 'format', title: 'Formats', sub: 'The video styles, each with an example video and hooks.', fields: [['name', 'Name'], ['status', 'Status', 'sel:ACTIVE,NEW'], ['creator', 'Who sees it', 'who'], ['tag', 'Style, for example talking head + screen demo'], ['description', 'Description', 'area'], ['video_url', 'Example videos, one per line: link | what it is', 'area'], ['text_hooks', 'Text hooks, one per line', 'area'], ['spoken_hooks', 'Spoken hooks, one per line', 'area'], ['visual_hooks', 'Visual hooks, one per line', 'area'], ['script', 'Example script', 'area']] },
   Info: { label: 'guide entry', title: 'Guide', sub: 'Do and don\'t rules plus anything creators should be able to look up.', fields: [['type', 'Type', 'sel:info,do,dont,review'], ['creator', 'Who sees it', 'who'], ['title', 'Title (for info entries)'], ['body', 'Text', 'area']] },
 };
@@ -668,7 +690,7 @@ function adminRosterCore(t) {
   return head('All creators', 'Week of ' + esc(nice(weekStart(t))) + '. Click a creator to open their hub and see their links.', behindN ? ['warn', behindN + ' behind'] : ['ok', 'Nobody behind']) +
     `<div class="stats">${stat('Creators', String(rows.length), `${posting.length} posting, ${warm} warming up`)}${stat('Posted this week', `${sum('posted')}<small> / ${sum('target')}</small>`, 'All creators')}${stat('Posted today', `${posting.reduce((n, x) => n + x.s.perDay - x.s.todayLeft, 0)}<small> / ${sum('perDay')}</small>`, 'So far')}${stat('Behind', String(behindN), behindN ? 'Creators with missed videos' : 'Nothing missed')}</div>
     <div class="eyebrow row">Roster<button class="btn sm" data-editcreator="">Add creator</button></div>
-    <div class="tblwrap"><table class="tbl"><thead><tr><th>Creator</th><th>Code</th><th>Status</th><th>This week</th><th>Today</th><th>Scripts filmed</th><th>Last active</th><th></th></tr></thead><tbody>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Creator</th><th>Code</th><th>Status</th><th>This week</th><th>Today</th><th>Briefs filmed</th><th>Last active</th><th></th></tr></thead><tbody>
     ${rows.map((x, i) => { const p = phase(x), at = x.r.instagram || x.r.handle; return `<tr data-creator="${i}"><td><b>${esc(x.r.name)}</b><small>${at ? '@' + esc(at) : 'no handle yet'}</small></td><td>${esc(x.r.code)}</td>
       <td><span class="pill ${p[0]}">${esc(p[1])}</span></td><td>${prog(x)}</td>
       <td>${x.s.phase === 'posting' ? `${x.s.perDay - x.s.todayLeft} / ${x.s.perDay}` : '<span class="muted">n/a</span>'}</td><td>${filmed(x)}</td>
