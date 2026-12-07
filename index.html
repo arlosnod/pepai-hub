@@ -538,8 +538,8 @@ function weekFormats(wk) {
   if (!F.length) return h + `<div class="card"><p class="muted">Example videos for this week's formats will be added here.</p></div>`;
   return h + `<div class="grid2">${F.map(f => { const n = lines(f.text_hooks).length + lines(f.spoken_hooks).length; return `<div class="card fmtv">
     <h2>${esc(f.name)}</h2>${f.description ? `<p class="muted">${esc(f.description)}</p>` : ''}${f.tag ? `<span class="chip">${esc(f.tag)}</span>` : ''}
-    ${embed(f.video_url) || '<p class="muted" style="margin-top:12px">Example video coming soon.</p>'}
-    ${n || f.script ? `<p style="margin:14px 0 0"><a href="#" data-format="${esc(f.id)}">See the hooks for this format →</a></p>` : ''}</div>`; }).join('')}</div>`;
+    ${embed1(f.video_url) || '<p class="muted" style="margin-top:12px">Example video coming soon.</p>'}
+    ${n || f.script || vids(f.video_url).length > 1 ? `<p style="margin:14px 0 0"><a href="#" data-format="${esc(f.id)}">${vids(f.video_url).length > 1 ? `See all ${vids(f.video_url).length} examples and the hooks →` : 'See the hooks for this format →'}</a></p>` : ''}</div>`; }).join('')}</div>`;
 }
 
 // Sounds live in the Info tab as type "sound": title is the mood, body is one sound name per line.
@@ -548,6 +548,11 @@ function soundBank() {
   if (!S.length) return none('Sounds will be added here.');
   return `<div class="grid2">${S.map(x => `<div class="card"><h2>${esc(x.title)}</h2>${lines(x.body).map(n => `<button class="hook" data-copy="${esc(n)}"><span>${esc(n)}</span><small>Copy</small></button>`).join('')}</div>`).join('')}</div>`;
 }
+
+// A format's example videos: one per line, "link | what it is". embeds shows them all, embed1 just the first.
+const vids = t => lines(t).map(l => { const i = l.indexOf('|'); return i < 0 ? [l.trim(), ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(v => safeUrl(v[0]));
+const embeds = t => vids(t).map(([u, n], i) => `${n ? `<p style="margin:${i ? 22 : 14}px 0 -8px"><b>Example ${i + 1}.</b> ${esc(n)}</p>` : ''}${embed(u)}`).join('');
+const embed1 = t => { const v = vids(t)[0]; return v ? (v[1] ? `<p class="muted" style="margin:12px 0 -8px">${esc(v[1])}</p>` : '') + embed(v[0]) : ''; };
 
 function embed(url) {
   const u = safeUrl(url); if (!u) return '';
@@ -567,7 +572,7 @@ function closeModal() { $('#scrim').classList.remove('on'); document.body.style.
 function openFormat(id) {
   const f = H.formats.find(x => x.id === id); if (!f) return;
   openModal(`<header><div><h3>${esc(f.name)} ${f.status ? `<span class="badge ${/active/i.test(f.status) ? 'active' : ''}" style="vertical-align:middle;margin-left:6px">${esc(f.status)}</span>` : ''}</h3><p>${esc(f.description)}</p></div><button class="x" data-close aria-label="Close">✕</button></header>
-    <div class="body">${embed(f.video_url)}${f.tag ? `<div style="margin-top:12px"><span class="chip">${esc(f.tag)}</span></div>` : ''}
+    <div class="body">${embeds(f.video_url)}${f.tag ? `<div style="margin-top:12px"><span class="chip">${esc(f.tag)}</span></div>` : ''}
     ${hooks('Text hooks', f.text_hooks)}${hooks('Spoken hooks', f.spoken_hooks)}${hooks('Visual hooks', f.visual_hooks)}
     ${f.script ? `<div class="sec">Example script<button data-copyall="${esc(f.script)}">Copy</button></div><div class="script">${esc(f.script)}</div>` : ''}</div>`);
 }
@@ -575,7 +580,7 @@ function openScript(id) {
   const x = H.scripts.find(s => s.id === id); if (!x) return;
   const f = H.formats.find(f => f.id === x.format), url = safeUrl(x.doc_url);
   openModal(`<header><div><h3>${esc(x.title)}</h3><p>${esc((f && f.name) || x.format || '')}${x.length ? ' · ' + esc(x.length) : ''}</p></div><button class="x" data-close aria-label="Close">✕</button></header>
-    <div class="body">${f ? `<div class="sec">Format</div><div class="script"><b>${esc(f.name)}.</b> ${esc(f.description)}</div>${embed(f.video_url)}` : ''}
+    <div class="body">${f ? `<div class="sec">Format</div><div class="script"><b>${esc(f.name)}.</b> ${esc(f.description)}</div>${embed1(f.video_url)}` : ''}
     ${x.hook ? `<div class="sec">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="script">${esc(x.hook)}</div>` : ''}
     ${x.show ? `<div class="sec">Show on screen</div><div class="script">${esc(x.show)}</div>` : ''}
     ${x.script ? `<div class="sec">Script<button data-copyall="${esc(x.script)}">Copy</button></div><div class="script">${esc(x.script)}</div>` : ''}
@@ -610,7 +615,7 @@ const AVIEWS = [['roster', 'Creators', 'today'], ['Scripts', 'Scripts', 'scripts
 const TKEY = { Scripts: 'scripts', Formats: 'formats', Info: 'info' };
 const FORMS = {
   Scripts: { label: 'script', title: 'Scripts', sub: 'Post the week\'s scripts here. Creators see them under Scripts for that week.', fields: [['title', 'Title'], ['week_start', 'Week (any day in it; saved as that week\'s Sunday)', 'date'], ['creator', 'Who sees it', 'who'], ['format', 'Format', 'format'], ['length', 'Length, for example 30 s'], ['hook', 'Hook', 'area'], ['show', 'Show on screen', 'area'], ['script', 'Script', 'area'], ['caption', 'Caption', 'area'], ['doc_url', 'Link to the full script (optional)']] },
-  Formats: { label: 'format', title: 'Formats', sub: 'The video styles, each with an example video and hooks.', fields: [['name', 'Name'], ['status', 'Status', 'sel:ACTIVE,NEW'], ['creator', 'Who sees it', 'who'], ['tag', 'Style, for example talking head + screen demo'], ['description', 'Description', 'area'], ['video_url', 'Example video link (Instagram, TikTok, YouTube or Drive)'], ['text_hooks', 'Text hooks, one per line', 'area'], ['spoken_hooks', 'Spoken hooks, one per line', 'area'], ['visual_hooks', 'Visual hooks, one per line', 'area'], ['script', 'Example script', 'area']] },
+  Formats: { label: 'format', title: 'Formats', sub: 'The video styles, each with an example video and hooks.', fields: [['name', 'Name'], ['status', 'Status', 'sel:ACTIVE,NEW'], ['creator', 'Who sees it', 'who'], ['tag', 'Style, for example talking head + screen demo'], ['description', 'Description', 'area'], ['video_url', 'Example videos, one per line: link | what it is', 'area'], ['text_hooks', 'Text hooks, one per line', 'area'], ['spoken_hooks', 'Spoken hooks, one per line', 'area'], ['visual_hooks', 'Visual hooks, one per line', 'area'], ['script', 'Example script', 'area']] },
   Info: { label: 'guide entry', title: 'Guide', sub: 'Do and don\'t rules plus anything creators should be able to look up.', fields: [['type', 'Type', 'sel:info,do,dont,review'], ['creator', 'Who sees it', 'who'], ['title', 'Title (for info entries)'], ['body', 'Text', 'area']] },
 };
 let aview = 'roster';
