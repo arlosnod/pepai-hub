@@ -281,9 +281,10 @@ ICON.calendar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 ICON.approval = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>';
 ICON.top = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>';
 ICON.accounts = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
-const VIEWS = [['today', 'Home'], ['scripts', 'Scripts'], ['calendar', 'Calendar'], ['approval', 'Approval'], ['top', 'Top videos'], ['accounts', 'Accounts']];
+const VIEWS = [['today', 'Home'], ['scripts', 'Scripts'], ['sounds', 'Sounds'], ['calendar', 'Calendar'], ['approval', 'Approval'], ['top', 'Top videos'], ['accounts', 'Accounts']];
 const none = t => `<div class="card"><p class="muted">${t}</p></div>`;
 const PAGES = {
+  sounds: () => head('Sounds', 'Sounds that are working right now, sorted by the mood of your video. Tap a name to copy it, then search it in TikTok or Instagram.') + soundBank(),
   calendar: () => head('Calendar', 'Every day and what you posted. Tap a day to see its videos.') + (calendarCard() || none('Your calendar appears here once you have a start date.')),
   approval: () => head('Approval', 'How your batches are doing in review, and notes from your campaign manager.') + (approvalCard() || none('Your approval rating appears here after your first batch is reviewed.')) + reviewCard(),
   top: () => head('Top videos', 'The most viewed Pep AI videos from all creators. Watch what is working.') + topVideos() + bestVideos(),
@@ -353,7 +354,9 @@ function status(h) {
   const todayLeft = vids.filter(v => !isUp(t, v)).length;
   return { phase: 'posting', t, dayNum, perDay, we, target, vids, posted, behind, todayLeft, missed };
 }
-const weekScripts = t => H.scripts.filter(s => s.week_start === weekStart(t));
+// This week's scripts; until a new week is posted, the latest week stays up.
+const weekScripts = t => { const w = weekStart(t), now = H.scripts.filter(s => s.week_start === w); if (now.length) return now;
+  const last = H.scripts.map(s => s.week_start).filter(x => x && x <= w).sort().pop(); return last ? H.scripts.filter(s => s.week_start === last) : []; };
 
 function head(title, sub, pill) {
   return `<div class="top"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${pill ? `<span class="pill ${pill[0]}">${esc(pill[1])}</span>` : ''}</div>`;
@@ -539,6 +542,13 @@ function weekFormats(wk) {
     ${n || f.script ? `<p style="margin:14px 0 0"><a href="#" data-format="${esc(f.id)}">See the hooks for this format →</a></p>` : ''}</div>`; }).join('')}</div>`;
 }
 
+// Sounds live in the Info tab as type "sound": title is the mood, body is one sound name per line.
+function soundBank() {
+  const S = H.info.filter(x => x.type === 'sound');
+  if (!S.length) return none('Sounds will be added here.');
+  return `<div class="grid2">${S.map(x => `<div class="card"><h2>${esc(x.title)}</h2>${lines(x.body).map(n => `<button class="hook" data-copy="${esc(n)}"><span>${esc(n)}</span><small>Copy</small></button>`).join('')}</div>`).join('')}</div>`;
+}
+
 function embed(url) {
   const u = safeUrl(url); if (!u) return '';
   let m, src = '', label = 'Open the example';
@@ -565,7 +575,8 @@ function openScript(id) {
   const x = H.scripts.find(s => s.id === id); if (!x) return;
   const f = H.formats.find(f => f.id === x.format), url = safeUrl(x.doc_url);
   openModal(`<header><div><h3>${esc(x.title)}</h3><p>${esc((f && f.name) || x.format || '')}${x.length ? ' · ' + esc(x.length) : ''}</p></div><button class="x" data-close aria-label="Close">✕</button></header>
-    <div class="body">${x.hook ? `<div class="sec">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="script">${esc(x.hook)}</div>` : ''}
+    <div class="body">${f ? `<div class="sec">Format</div><div class="script"><b>${esc(f.name)}.</b> ${esc(f.description)}</div>${embed(f.video_url)}` : ''}
+    ${x.hook ? `<div class="sec">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="script">${esc(x.hook)}</div>` : ''}
     ${x.show ? `<div class="sec">Show on screen</div><div class="script">${esc(x.show)}</div>` : ''}
     ${x.script ? `<div class="sec">Script<button data-copyall="${esc(x.script)}">Copy</button></div><div class="script">${esc(x.script)}</div>` : ''}
     ${x.caption ? `<div class="sec">Caption<button data-copyall="${esc(x.caption)}">Copy</button></div><div class="script">${esc(x.caption)}</div>` : ''}
