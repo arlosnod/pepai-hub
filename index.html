@@ -834,9 +834,30 @@ async function load(code) {
     const h = await api.hub(code);
     if (!h || !(h.admin || h.creator)) { store.del('pepai_hub_data'); throw 0; }
     store.set('pepai_hub_code', code); if (!BOOT.asof) store.set('pepai_hub_data', JSON.stringify({ code, h }));
+    lastSeen = JSON.stringify(h); lastPull = Date.now();
     show(h, code, !had);
   } catch (e) { if (e === 0 || !had) { H = null; ADMIN = null; gate('That code did not work. Check the private message we sent you, or ask in Slack.'); } }
 }
+/* Keeps an open hub current without a reload: asks for fresh data every 2 minutes while the tab is showing, and when you come back to it.
+   Nothing is redrawn unless something changed, and never while you are typing or have a window open. */
+let lastPull = 0, lastSeen = '';
+async function pull() {
+  const code = BOOT.code;
+  if (!code || BOOT.asof || document.hidden || !(H || ADMIN) || Date.now() - lastPull < 45000) return;
+  lastPull = Date.now();
+  try {
+    const h = await api.hub(code), s = JSON.stringify(h);
+    if (!h || !(h.admin || h.creator) || code !== BOOT.code || s === lastSeen) return;
+    const el = document.activeElement;
+    if ((el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) || $('#scrim').classList.contains('on')) return;
+    lastSeen = s; store.set('pepai_hub_data', JSON.stringify({ code, h }));
+    const box = $('#app'), y = box.scrollTop;
+    show(h, code, false);
+    box.scrollTop = y;
+  } catch (e) {}
+}
+setInterval(pull, 120000);
+document.addEventListener('visibilitychange', pull);
 (() => { const code = BOOT.code || store.get('pepai_hub_code'); if (code) load(code); else gate(); })();
 </script>
 </body>
