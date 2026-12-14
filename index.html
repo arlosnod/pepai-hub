@@ -139,7 +139,24 @@
   .wd.ok{background:var(--ok-soft)} .wd.warn{background:var(--warn-soft)} .wd.bad{background:var(--bad-soft)}
   .wd.ok i{color:var(--ok)} .wd.warn i{color:var(--warn)} .wd.bad i{color:var(--bad)} .wd.todo i{color:var(--pri-text)} .wd.fut b,.wd.off b{color:var(--fg3);font-weight:500}
   .wd.now{box-shadow:inset 0 0 0 1.5px rgba(167,139,250,.6)}
-  .ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 10px} .ghead .eyebrow{margin:0} .ghead button{color:var(--pri-text);font-weight:600;font-size:13px}
+  .ghead2{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:20px 0 6px}
+  .gtitle{min-width:0} .gtitle .eyebrow{margin:0 0 10px} .gtitle > b{display:block;font-size:28px;font-weight:700;letter-spacing:-.6px;line-height:1.1} .gtitle > b small{display:block;font-size:13px;font-weight:500;color:var(--fg2);letter-spacing:0;margin-top:6px}
+  .gtitle button{color:var(--pri-text);font-weight:600;font-size:13px;margin-top:14px;text-align:left}
+  .wheel{position:relative;flex:none;width:176px;height:200px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:0;opacity:.82;transform-origin:right center;transition:opacity .6s ease,transform .8s var(--ease);-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)}
+  .wheel:active{cursor:grabbing} .wheel:focus-visible{opacity:1}
+  .wheel::before{content:"";position:absolute;left:6px;top:50%;width:200px;height:200px;border-radius:50%;border:1px solid rgba(167,139,250,.24);transform:translateY(-50%);pointer-events:none}
+  .wheel::after{content:"";position:absolute;left:3px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--pri);transform:translateY(-50%);box-shadow:0 0 12px var(--pri);pointer-events:none}
+  .wi{position:absolute;left:24px;top:50%;text-align:left;white-space:nowrap;font-size:21px;font-weight:650;letter-spacing:-.4px;color:var(--fg2);transform-origin:left center;transition:transform .9s var(--ease),opacity .7s ease,filter .7s ease,color .5s ease;will-change:transform}
+  .wi small{display:block;font-size:11px;font-weight:500;color:var(--fg3);letter-spacing:0;margin-top:1px} .wi.on{color:#fff} .wi.on small{color:var(--pri-text)}
+  main > *,#wkbox > *,.gtitle{transition:filter .6s ease,opacity .6s ease}
+  main.wheeling .wheel{opacity:1;transform:scale(1.1)}
+  main.wheeling > *:not(#wkbox),main.wheeling #wkbox > *:not(.ghead2),main.wheeling .gtitle{filter:blur(1.8px);opacity:.66}
+  @keyframes drop{from{opacity:0;transform:translateY(-18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+  .glance.anim > *{animation:drop 1s var(--ease) both}
+  .glance.anim > :nth-child(2){animation-delay:.12s} .glance.anim > :nth-child(3){animation-delay:.24s} .glance.anim > :nth-child(4){animation-delay:.36s} .glance.anim > :nth-child(5){animation-delay:.48s} .glance.anim > :nth-child(6){animation-delay:.6s} .glance.anim > :nth-child(7){animation-delay:.72s}
+  .glance.anim .daybody > *{animation:drop .9s var(--ease) both;animation-delay:.3s} .glance.anim .daybody > :nth-child(2){animation-delay:.45s} .glance.anim .daybody > :nth-child(3){animation-delay:.6s} .glance.anim .daybody > :nth-child(4){animation-delay:.75s} .glance.anim .daybody > :nth-child(n+5){animation-delay:.9s}
+  details[open] > .daybody,details[open] > .bfbody{animation:drop .7s var(--ease)}
+  @media (prefers-reduced-motion:reduce){.glance.anim > *,.glance.anim .daybody > *,details[open] > .daybody,details[open] > .bfbody{animation:none} .wi{transition:none}}
   .glance{display:grid;grid-template-columns:minmax(0,1fr);gap:8px} #wkbox{min-width:0}
   details.day{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .25s} details.day[open]{border-color:var(--line2)} details.day.now{border-color:rgba(139,92,246,.5)}
   details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px} details summary::-webkit-details-marker{display:none}
@@ -149,13 +166,13 @@
   .chev{flex:none;width:9px;height:9px;border-right:2px solid var(--fg3);border-bottom:2px solid var(--fg3);transform:rotate(45deg);transition:transform .3s var(--ease);margin:0 4px 4px 2px} details[open] > summary .chev{transform:rotate(225deg);margin-bottom:-4px}
   .daybody{padding:0 18px 18px;border-top:1px solid rgba(255,255,255,.06)} .daybody > .sec{margin-top:16px}
   details.bf{border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:8px;overflow:hidden} details.bf[open]{border-color:rgba(139,92,246,.45)}
-  details.bf > summary{padding:13px 14px;flex-wrap:wrap;gap:8px 10px} details.bf .num{color:var(--pri-text);font-weight:700;font-size:13px} details.bf .ttl{font-weight:600;flex:1;min-width:120px}
+  details.bf > summary{padding:13px 14px;gap:10px} details.bf .chip,details.bf .badge{flex:none} details.bf .num{color:var(--pri-text);font-weight:700;font-size:13px} details.bf .ttl{font-weight:600;flex:1;min-width:0}
   .bfbody{padding:0 14px 14px;border-top:1px solid rgba(255,255,255,.06)} .bfbody > .sec:first-child{margin-top:14px}
   .bfact{margin-top:14px} .dayv{padding:8px 16px;background:var(--card2)} .gfoot{margin-top:12px}
   .wtabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 6px;padding-bottom:4px;scrollbar-width:none} .wtabs::-webkit-scrollbar{display:none}
   .wtabs button{flex:none;text-align:left;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s} .wtabs button b{display:block;font-size:15px;font-weight:650;color:var(--fg)} .wtabs button small{font-size:12px;color:var(--fg3)}
   .wtabs button.on{border-color:var(--pri);background:var(--pri-soft)} .wtabs button.on small{color:var(--pri-text)}
-  @media (max-width:640px){.track{padding:18px 16px} .tk-hero{gap:16px} .tk-top{font-size:18px} .wk7{gap:4px} .wd{padding:8px 0 7px;border-radius:11px} .wd i{font-size:9px} .wd b{font-size:15px} .wd em{font-size:10px;letter-spacing:.2px} .dn{flex:1;min-width:0} .dsum{display:none} details.day > summary{padding:14px;gap:8px} .daybody{padding:0 12px 14px}}
+  @media (max-width:640px){.gtitle > b{font-size:23px} .wheel{width:160px;height:184px} .wi{font-size:18px} .track{padding:18px 16px} .tk-hero{gap:16px} .tk-top{font-size:18px} .wk7{gap:4px} .wd{padding:8px 0 7px;border-radius:11px} .wd i{font-size:9px} .wd b{font-size:15px} .wd em{font-size:10px;letter-spacing:.2px} .dn{flex:1;min-width:0} .dsum{display:none} details.day > summary{padding:14px;gap:8px} .daybody{padding:0 12px 14px}}
   .preview{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:16px}
   .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,10px);background:#fff;color:#111;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s,transform .4s var(--ease);pointer-events:none;z-index:30}
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -457,7 +474,7 @@ function trackCard(s) {
     <div class="tk-hero"><span class="ring big ${tn}" style="--p:${pc}"><b>${pc}%</b></span><div class="herotxt"><b class="${tn}">${word}</b><p>${sofar} ${fix}</p></div></div>
     <div class="wknav"><button data-wk="-1" ${canPrev ? '' : 'disabled'} aria-label="Previous week">‹</button><b>${esc(label)}<small>${esc(md(mon))} to ${esc(md(D[6]))}</small></b><button data-wk="1" ${canNext ? '' : 'disabled'} aria-label="Next week">›</button></div>
     <div class="wk7">${D.map(cell).join('')}</div>
-    <p class="tk-note">Your on track rating is the share of the videos due so far that you have posted. Tap a day to open it below.</p></div>`;
+    <p class="tk-note">Your on track rating is the share of the videos due so far that you have posted. Tap a day to see it below.</p></div>`;
 }
 /* One brief inside a day: the hook, how to film it, the brief and the example video for its format. */
 function briefDrop(x) {
@@ -472,23 +489,76 @@ function briefDrop(x) {
     <div class="bfact"><button class="btn sm ghost" data-script="${esc(x.id)}">Open the full brief: sound, caption and rules</button></div>
     <div class="card" style="margin-top:14px;padding:4px 16px">${step('s:' + x.id, 'I filmed this one')}</div></div></details>`;
 }
-/* The week, one drop down per day: that day's briefs (each opens again) and the videos posted that day. */
+/* The week at a glance. A wheel of the days sits up and to the side: Whole week, or one day at a time. */
+let gsel = '', wheelAt = 0, wheelDrag = null, wheelAcc = 0, wheelT = 0;
+const wheelKeys = s => ['week'].concat(shownWeek(s));
+function glanceDay(s, d, solo) {
+  const c = H.creator, t = s.t, fp = s.pace.since, per = s.perDay, B = briefsOn(d), K = dayPosts(d), k = K.length, post = d >= fp, key = 'd:' + d;
+  const pill = d < c.start_date ? '' : !post && !k ? '<span class="pill info">Warm up</span>' : d > t ? `<span class="pill info">${per} to post</span>` : `<span class="pill ${k >= per ? 'ok' : k ? 'warn' : d === t ? 'info' : 'bad'}">${k} of ${per} posted</span>`;
+  let vid = '';
+  if (d <= t && d >= c.start_date && (post || k)) { const n = Math.max(post ? per : 0, k ? +K[k - 1].slice(1) : 0); for (let v = 1; v <= n; v++) vid += slot(d, 'v' + v, 'Video ' + v); }
+  const body = (B.length ? `<div class="sec">${d === t ? "Today's briefs" : 'The briefs'}: tap one to open it</div>${B.map(briefDrop).join('')}`
+      : `<p class="muted" style="margin-top:14px">${d < c.start_date ? 'Before your start date.' : !post ? 'Warm up day. No posting.' : d >= t ? (H.scripts.some(x => briefDate(x) > d) ? 'No new brief for this day. Use it to catch up or to film ahead.' : 'The briefs for this day are not up yet. New briefs land every Sunday.') : 'No brief was set for this day.'}</p>`)
+    + (vid ? `<div class="sec">${d === t ? 'Your videos today' : 'Your videos'}</div><div class="card dayv">${vid}</div>` : '');
+  return `<details class="day${d === t ? ' now' : ''}" data-open="${key}" ${solo || openSet.has(key) ? 'open' : ''}><summary><span class="dn"><b>${esc(wdName(d))}</b><small>${esc(md(d))}${d === t ? ' · Today' : ''}</small></span><span class="dsum">${esc(B.map(x => partOf(x).name).join(' · '))}</span>${pill}<span class="chev"></span></summary><div class="daybody">${body}</div></details>`;
+}
+const glanceList = s => gsel === 'week' ? shownWeek(s).map(d => glanceDay(s, d)).join('') : glanceDay(s, gsel, true);
+const glanceNow = s => { const D = shownWeek(s); return gsel === 'week' ? `Whole week<small>${esc(md(D[0]))} to ${esc(md(D[6]))}</small>` : `${esc(wdName(gsel))}<small>${esc(md(gsel))}${gsel === s.t ? ' · Today' : ''}</small>`; };
 function glance(s) {
-  const c = H.creator, t = s.t, fp = s.pace.since, per = s.perDay, D = shownWeek(s);
-  const day = d => { const B = briefsOn(d), K = dayPosts(d), k = K.length, post = d >= fp, key = 'd:' + d;
-    const pill = d < c.start_date ? '' : !post && !k ? '<span class="pill info">Warm up</span>' : d > t ? `<span class="pill info">${per} to post</span>` : `<span class="pill ${k >= per ? 'ok' : k ? 'warn' : d === t ? 'info' : 'bad'}">${k} of ${per} posted</span>`;
-    let vid = '';
-    if (d <= t && d >= c.start_date && (post || k)) { const n = Math.max(post ? per : 0, k ? +K[k - 1].slice(1) : 0); for (let v = 1; v <= n; v++) vid += slot(d, 'v' + v, 'Video ' + v); }
-    const body = (B.length ? `<div class="sec">${d === t ? "Today's briefs" : 'The briefs'}: tap one to open it</div>${B.map(briefDrop).join('')}`
-        : `<p class="muted" style="margin-top:14px">${d < c.start_date ? 'Before your start date.' : !post ? 'Warm up day. No posting.' : d >= t ? (H.scripts.some(x => briefDate(x) > d) ? 'No new brief for this day. Use it to catch up or to film ahead.' : 'The briefs for this day are not up yet. New briefs land every Sunday.') : 'No brief was set for this day.'}</p>`)
-      + (vid ? `<div class="sec">${d === t ? 'Your videos today' : 'Your videos'}</div><div class="card dayv">${vid}</div>` : '');
-    return `<details class="day${d === t ? ' now' : ''}" data-open="${key}" ${openSet.has(key) ? 'open' : ''}><summary><span class="dn"><b>${esc(wdName(d))}</b><small>${esc(md(d))}${d === t ? ' · Today' : ''}</small></span><span class="dsum">${esc(B.map(x => partOf(x).name).join(' · '))}</span>${pill}<span class="chev"></span></summary><div class="daybody">${body}</div></details>`; };
-  return `<div class="ghead"><div class="eyebrow">Your week at a glance</div><button data-view="scripts">All briefs for the week →</button></div><div class="glance">${D.map(day).join('')}</div>
+  const D = shownWeek(s);
+  return `<div class="ghead2"><div class="gtitle"><div class="eyebrow">Your week at a glance</div><b id="gnow">${glanceNow(s)}</b><button data-view="scripts">All briefs for the week →</button></div>
+    <div class="wheel" id="wheel" tabindex="0" role="listbox" aria-label="Pick a day, or the whole week. Scroll, drag or tap.">${wheelKeys(s).map((k, i) => `<button class="wi" data-wi="${i}" role="option" tabindex="-1">${k === 'week' ? 'Whole week' : esc(wdName(k))}<small>${k === 'week' ? esc(md(D[0])) + ' to ' + esc(md(D[6])) : k === s.t ? 'Today' : esc(md(k))}</small></button>`).join('')}</div></div>
+    <div class="glance" id="glist">${glanceList(s)}</div>
     <div class="gfoot"><button class="btn sm ghost" data-view="scripts">See every brief for the week, and download them</button></div>`;
 }
+/* Lay the wheel out around its hub: the picked day sits forward, its neighbours fall back along the curve, dimmer and softly blurred. */
+function wheelPaint(still) {
+  const W = $('#wheel'); if (!W) return;
+  const B = [...W.querySelectorAll('[data-wi]')], n = B.length;
+  B.forEach((b, i) => { let o = i - wheelAt; o -= Math.round(o / n) * n; const m = Math.abs(o), a = o * .5;
+    b.style.transition = still ? 'none' : '';
+    b.style.transform = `translate(${((1 - Math.cos(a)) * 100).toFixed(1)}px, calc(-50% + ${(Math.sin(a) * 92).toFixed(1)}px)) scale(${Math.max(.6, 1 - m * .13).toFixed(3)})`;
+    b.style.opacity = m > 2.6 ? '0' : Math.max(0, 1 - m * .42).toFixed(2);
+    b.style.filter = m < .5 ? 'none' : `blur(${Math.min(3, m * 1.1).toFixed(1)}px)`;
+    b.style.pointerEvents = m > 2.6 ? 'none' : '';
+    b.classList.toggle('on', m < .5); b.setAttribute('aria-selected', m < .5); });
+}
+/* After a redraw: point the wheel at the picked day by the shortest turn. */
+function wheelSync() {
+  if (!H || !$('#wheel')) return;
+  const K = wheelKeys(status()), n = K.length; let i = K.indexOf(gsel); if (i < 0) { gsel = 'week'; i = 0; }
+  let o = i - wheelAt; o -= Math.round(o / n) * n; wheelAt = Math.round(wheelAt + o); wheelPaint(true);
+}
+/* While the wheel is being turned it comes forward and the page behind it softens. A moment after it stops, the picked day drops in. */
+function wheelTouch(ms) { const m = $('main'); if (m) m.classList.add('wheeling'); clearTimeout(wheelT); wheelT = setTimeout(wheelCommit, ms || 800); }
+function wheelCommit() {
+  if (wheelDrag) { wheelT = setTimeout(wheelCommit, 300); return; }
+  const m = $('main'); if (m) m.classList.remove('wheeling');
+  if (!H || !$('#wheel')) return;
+  const s = status(), K = wheelKeys(s), n = K.length, k = K[((Math.round(wheelAt) % n) + n) % n];
+  if (k === gsel) return;
+  gsel = k;
+  const L = $('#glist'); L.classList.remove('anim'); L.innerHTML = glanceList(s); $('#gnow').innerHTML = glanceNow(s); void L.offsetWidth; L.classList.add('anim');
+}
+function weekPaint(anim) { const s = status(); $('#wkbox').innerHTML = weekBox(s); wheelSync(); if (anim) { const L = $('#glist'); void L.offsetWidth; L.classList.add('anim'); } }
+document.addEventListener('wheel', e => {
+  if (!(e.target.closest && e.target.closest('#wheel'))) return;
+  e.preventDefault(); wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) >= 60) { wheelAt = Math.round(wheelAt) + Math.sign(wheelAcc); wheelAcc = 0; wheelPaint(); }
+  wheelTouch();
+}, { passive: false });
+document.addEventListener('pointerdown', e => { if (!(e.target.closest && e.target.closest('#wheel'))) return; wheelDrag = { y: e.clientY, at: wheelAt, moved: false, item: e.target.closest('[data-wi]') }; wheelTouch(); });
+document.addEventListener('pointermove', e => { if (!wheelDrag) return; const dy = e.clientY - wheelDrag.y; if (Math.abs(dy) > 6) wheelDrag.moved = true; if (wheelDrag.moved) { wheelAt = wheelDrag.at - dy / 44; wheelPaint(true); wheelTouch(); } });
+const wheelUp = () => { if (!wheelDrag) return; const d = wheelDrag; wheelDrag = null; const W = $('#wheel'); if (!W) return;
+  if (d.moved) wheelAt = Math.round(wheelAt);
+  else if (d.item) { const n = W.querySelectorAll('[data-wi]').length; let o = +d.item.dataset.wi - wheelAt; o -= Math.round(o / n) * n; wheelAt = Math.round(wheelAt + o); }
+  wheelPaint(); wheelTouch(d.moved ? 800 : 550); };
+document.addEventListener('pointerup', wheelUp); document.addEventListener('pointercancel', wheelUp);
+document.addEventListener('keydown', e => { if (!e.target.closest || !e.target.closest('#wheel') || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); wheelAt = Math.round(wheelAt) + (e.key === 'ArrowDown' ? 1 : -1); wheelPaint(); wheelTouch(); });
 function weekBox(s) {
   const who = (H.creator.name || '') + '|' + s.t;
-  if (glanceFor !== who) { glanceFor = who; wkOff = 0; openSet.clear(); openSet.add('d:' + s.t); }
+  if (glanceFor !== who) { glanceFor = who; wkOff = 0; gsel = s.t; openSet.clear(); openSet.add('d:' + s.t); }
+  if (gsel !== 'week' && !shownWeek(s).includes(gsel)) gsel = 'week';
   return trackCard(s) + glance(s);
 }
 
@@ -801,13 +871,14 @@ function render() {
       ${ADMIN ? `<div class="asbar"><span>Admin view of ${esc(c.name)}'s hub. View only.</span><button data-back>All creators</button></div>` : ''}
       ${BOOT.asof ? `<div class="preview">Preview: showing the hub as it will look on ${esc(nice(s.t))}.</div>` : ''}${body}`;
   const key = 'c|' + c.name + '|' + at + '|' + (ADMIN ? 1 : 0), sh = $('.shell');
-  if (sh && sh.dataset.shell === key) { const m = $('main'); m.innerHTML = mainHtml; m.classList.remove('leave'); document.querySelectorAll('.nav,.tabs').forEach(n => { n.innerHTML = navBtns; }); return; }
+  if (sh && sh.dataset.shell === key) { const m = $('main'); m.innerHTML = mainHtml; m.classList.remove('leave'); document.querySelectorAll('.nav,.tabs').forEach(n => { n.innerHTML = navBtns; }); wheelSync(); return; }
   $('#app').innerHTML = `<div class="shell" data-shell="${esc(key)}">
     <aside class="side"><div class="logo"><img src="${LOGO}" alt="Pep AI" width="87" height="24"><em>Hub</em></div>
       <div class="who"><b>${esc(c.name)}</b><span>${at ? '@' + esc(at) : 'Creator program'}</span></div>
       <nav class="nav">${navBtns}</nav><div class="foot">Questions? Ask in the Slack channel.<button class="out" data-logout>Log out</button></div></aside>
     <main>${mainHtml}</main></div>
     <nav class="tabs">${navBtns}</nav>`;
+  wheelSync();
 }
 
 // Admin: every creator on one screen. Click a row to see that creator's hub exactly as they see it.
@@ -975,8 +1046,8 @@ document.addEventListener('click', e => {
   if (t.dataset.unpost) return unpost(t.dataset.unpost);
   if (t.dataset.editcreator != null) return openCreator(t.dataset.editcreator);
   if (t.dataset.fmt) return openFmt(t.dataset.fmt);
-  if (t.dataset.gday) { const k = 'd:' + t.dataset.gday; openSet.add(k); $('#wkbox').innerHTML = weekBox(status()); const el = document.querySelector(`[data-open="${k}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (t.dataset.wk) { wkOff += +t.dataset.wk; $('#wkbox').innerHTML = weekBox(status()); return; }
+  if (t.dataset.gday) { gsel = t.dataset.gday; weekPaint(true); const el = $('.ghead2'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (t.dataset.wk) { wkOff += +t.dataset.wk; gsel = 'week'; weekPaint(true); return; }
   if (t.dataset.bweek) { briefWeek = t.dataset.bweek; render(); return; }
   if (t.dataset.pdf) return downloadBriefs(t.dataset.pdf);
   if (t.dataset.cal) { calDay = t.dataset.cal; $('#cal').innerHTML = calInner(); return; }
