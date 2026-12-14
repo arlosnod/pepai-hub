@@ -108,6 +108,58 @@
   .vid{width:230px;max-width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#000;position:relative}
   .vid iframe,.vid video{width:100%;height:100%;border:0;display:block}
   .vidrow{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+  /* Example videos: a row of boxes, each with its note under it. */
+  .exrow{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .exrow.wrap{flex-wrap:wrap;overflow:visible}
+  .exb{flex:0 0 230px;width:230px;margin:0;scroll-snap-align:start}
+  .exb .vid{width:100%}
+  .vid.ig{aspect-ratio:auto;height:382px;background:#fff} .vid.ig iframe{height:640px}
+  .vid.link{aspect-ratio:auto;height:382px}
+  .exb figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--fg2)}
+  .exb figcaption b{display:block;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--fg);font-weight:600;margin-bottom:3px}
+  .vid.link{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:var(--card2);text-decoration:none;font-weight:600}
+  /* The brief, drawn: sticky notes, a split screen, a ranking table, a run of screens. */
+  .bintro{margin:0 0 10px;color:var(--fg2);font-size:13.5px;line-height:1.45}
+  .bnote{margin:10px 2px 0;color:var(--fg2);font-size:13px;line-height:1.45}
+  .board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .notes{display:grid;gap:16px;background:linear-gradient(180deg,#1d1d20,#151516);padding:20px 16px 22px}
+  .notes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .notes.one{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .stk{background:#f6de6c;color:#241e04;border-radius:2px 2px 16px 2px;padding:14px 12px 16px;min-height:92px;display:flex;flex-direction:column;justify-content:center;text-align:center;
+    font:600 16px/1.3 "Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 14px 14px -14px rgba(0,0,0,.18);transform:rotate(-1.1deg);overflow-wrap:anywhere}
+  .stk.b{background:#f5a8c6;color:#2b0b19;transform:rotate(1deg)}
+  .stk.ttl{grid-column:1/-1;justify-self:center;width:min(100%,360px);min-height:0;background:#fdfdf6;color:#18181b;font-size:18px;transform:rotate(-.5deg)}
+  .stk.blank{grid-column:1/-1;background:none;color:var(--fg2);border:1.5px dashed var(--line2);border-radius:12px;box-shadow:none;transform:none;min-height:70px;font:500 13.5px/1.45 "Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .stk small{display:block;margin-bottom:5px;font:700 10px/1.2 "Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:1.1px;text-transform:uppercase;opacity:.62}
+  .colh{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--fg2);font-weight:600;text-align:center;margin:2px 0 -6px}
+  .split{padding:0;overflow:hidden}
+  .split .cap{text-align:center;font-weight:700;font-size:17px;line-height:1.3;color:#fff;padding:14px 12px 15px;background:var(--card2)}
+  .split small,.scr small{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--fg2);font-weight:600;margin-bottom:4px}
+  .prow{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+  .prow i{font-style:normal;color:var(--fg3);font-size:12px;text-align:center;padding:13px 0 0}
+  .prow p{margin:0;padding:12px 12px 13px;border-left:1px solid var(--line);font-size:14px;line-height:1.42;color:#e4e4e7;overflow-wrap:anywhere}
+  .prow p + p{background:var(--pri-soft)}
+  .prow.heads p{font-weight:650;color:#fff;font-size:14.5px}
+  .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .scr{background:linear-gradient(180deg,#242428,#19191b);border:1px solid var(--line2);border-radius:16px;padding:12px 13px 15px;min-height:158px;display:flex;flex-direction:column}
+  .scr p{margin:auto 0;font-size:14px;line-height:1.38;font-weight:600;color:#fff;text-align:center;overflow-wrap:anywhere}
+  .scr p b{display:block;margin-bottom:5px} .scr p span{font-weight:450;color:#d4d4d8}
+  .scr p .ln{display:block;font-weight:600;color:#fff} .scr p .ln + .ln{margin-top:10px}
+  .scr.wide,.scr.fine{grid-column:1/-1;min-height:0} .scr.wide p{margin:2px 0 0;font-size:15px}
+  .scr.fine{background:none;border-style:dashed} .scr.fine p{margin:0;text-align:left;font-size:12.5px;font-weight:450;color:var(--fg2)}
+  .scr.one{grid-column:1/-1;justify-self:center;width:min(100%,290px);min-height:300px}
+  .brank{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
+  .btwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+  .btbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+  .btbl th{font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--fg2);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+  .btbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;color:#e4e4e7}
+  .btbl tr:last-child td{border-bottom:0} .btbl td.n{color:var(--fg3);font-size:12.5px;width:1%} .btbl td b{color:#fff;font-weight:650}
+  .btbl .sn{display:none;font-style:normal;color:var(--fg3);font-size:12px;margin-right:7px}
+  .tier{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+  .tier.t0{background:rgba(240,135,122,.16);color:#f6a79c} .tier.t1{background:rgba(251,146,60,.15);color:#fdba74} .tier.t2{background:rgba(251,191,36,.13);color:#fcd34d}
+  .tier.t3{background:rgba(74,222,128,.12);color:#86efac} .tier.t4{background:rgba(96,165,250,.14);color:#93c5fd}
+  @media (max-width:520px){ .board{padding:12px} .notes{padding:16px 10px 18px;gap:12px 10px} .stk{font-size:14.5px;padding:12px 9px 14px;min-height:80px} .prow{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr)} .prow p{padding:10px 9px 11px;font-size:13.5px} .btbl th,.btbl td{padding:9px 7px} .btbl{font-size:13px} .btbl th{white-space:normal} .btbl .n{display:none} .btbl .sn{display:inline} .tier{font-size:11.5px;padding:3px 8px} .screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .brank{padding:10px} }
+
   .hook{transition:border-color .2s,background .2s,transform .2s var(--ease);display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:6px}
   .hook:hover{border-color:var(--pri);background:var(--card2)} .hook:active{transform:scale(.985)} .hook small{color:var(--fg3);font-size:11px;flex:none}
   .hookbig{font-size:19px;line-height:1.35;font-weight:650;color:#fff;background:var(--card2);border:1px solid var(--pri);border-radius:12px;padding:16px 18px}
@@ -476,6 +528,58 @@ function trackCard(s) {
     <div class="wk7">${D.map(cell).join('')}</div>
     <p class="tk-note">Your on track rating is the share of the videos due so far that you have posted. Tap a day to see it below.</p></div>`;
 }
+/* What goes on screen, drawn as the thing itself: a wall of sticky notes, a split screen, a ranking table or a run of screens.
+   Returns '' when the brief is something you say, where a numbered list reads best. keep: also show the numbered list under it. */
+const TIERS = ['t0', 't1', 't2', 't3', 't4'];
+function briefBoard(x, B) {
+  const sticky = x.format === 'sticky-notes', onscr = /^Text (to put|on screen)/i.test(B.intro) && !/\bpick\b/i.test(B.intro), spoken = !onscr && /own words|own voice/i.test(B.intro);
+  if (spoken && !sticky) return null;
+  const L = B.pts.map(l => { const m = l.match(/^([A-Z][^:.!?]{0,26}):\s+(.+)$/); return m ? [m[1].trim(), m[2].trim()] : ['', l]; });
+  const q = (B.how.join(' ').match(/"[^"]+"/g) || []).map(t => t.slice(1, -1)), tm = B.intro.match(/Title note[^:]*:\s*(.+)$/i);
+  const title = tm ? tm[1].trim() : q.length === 3 ? q[0] : x.hook || '';
+  const names = [...new Set(L.map(v => v[0]))], isScreen = v => /^(Screen \d+|Last screen|Small disclaimer)/i.test(v[0]);
+  // Two sides, said in pairs: sticky notes in two columns, or the two of you in a clone video.
+  if (L.length >= 4 && L.length % 2 === 0 && names.length === 2 && names.every(Boolean) && L.every((v, i) => v[0] === names[i % 2])) {
+    const rows = []; for (let i = 0; i < L.length; i += 2) rows.push([L[i][1], L[i + 1][1]]);
+    if (sticky) return { html: `<div class="board notes two">${title ? `<div class="stk ttl">${esc(title)}</div>` : ''}<div class="colh">${esc(names[0])}</div><div class="colh">${esc(names[1])}</div>${rows.map(r => `<div class="stk a">${esc(r[0])}</div><div class="stk b">${esc(r[1])}</div>`).join('')}</div><p class="bnote">${rows.length * 2 + (title ? 1 : 0)} notes in all. Stick them up one pair at a time, left then right.</p>` };
+    const hd = q.length === 3 ? [q[1], q[2]] : names;
+    return { html: `<div class="board split">${title ? `<div class="cap"><small>Caption across the top</small>${esc(title)}</div>` : ''}<div class="prow heads"><i></i><p><small>You on the left</small>${esc(hd[0])}</p><p><small>You on the right</small>${esc(hd[1])}</p></div>${rows.map((r, i) => `<div class="prow"><i>${i + 1}</i><p>${esc(r[0])}</p><p>${esc(r[1])}</p></div>`).join('')}</div><p class="bnote">${rows.length} pairs. Each pair shows together: the left line first, then the right.</p>` };
+  }
+  // One screen of text at a time. A ranking gets a table; anything else gets a box per screen.
+  if (L.filter(isScreen).length >= 2) {
+    const tag = v => v[0].replace(/\s*\((.+)\)$/, ' · $1'), rk = v => { const a = v[1].split(/\.\s+/); return isScreen(v) && a.length === 3 && /\d\s*%/.test(a[2]) ? a : null; };
+    const scr = (v, cls) => { const m = v[1].match(/^(\d+\.\s+[^.]+\.)\s+(.+)$/); return `<div class="scr ${cls || ''}"><small>${esc(tag(v))}</small><p>${m ? `<b>${esc(m[1])}</b><span>${esc(m[2])}</span>` : esc(v[1])}</p></div>`; };
+    const fine = L.filter(v => /disclaimer/i.test(v[0])).map(v => `<div class="scr fine"><small>${esc(v[0])}, in small type on the last screen</small><p>${esc(v[1])}</p></div>`).join('');
+    const R = L.filter(rk);
+    if (R.length >= 3) {
+      const tiers = [...new Set(R.map(v => rk(v)[1]))], at = L.indexOf(R[0]), end = L.indexOf(R[R.length - 1]);
+      const wide = M => M.filter(v => !rk(v) && !/disclaimer/i.test(v[0])).map(v => scr(v, 'wide')).join('');
+      return { html: `<div class="board brank">${wide(L.slice(0, at))}<div class="btwrap"><table class="btbl"><thead><tr><th class="n">Screen</th><th>On screen</th><th>How common</th><th>Share of users</th></tr></thead><tbody>${R.map(v => { const a = rk(v); return `<tr><td class="n">${esc(v[0].replace(/^Screen\s*/i, ''))}</td><td><i class="sn">${esc(v[0].replace(/^Screen\s*/i, ''))}</i><b>${esc(a[0])}</b></td><td><span class="tier ${TIERS[Math.min(tiers.indexOf(a[1]), TIERS.length - 1)]}">${esc(a[1])}</span></td><td>${esc(a[2].replace(/\s*of users\.?$/i, ''))}</td></tr>`; }).join('')}</tbody></table></div>${wide(L.slice(end + 1))}${fine}</div><p class="bnote">One screen per row, in this order, from most common to rarest.</p>` };
+    }
+    return { html: `<div class="board screens">${L.filter(v => !/disclaimer/i.test(v[0])).map(v => scr(v)).join('')}${fine}</div><p class="bnote">${L.filter(v => !/disclaimer/i.test(v[0])).length} screens. One box is one screen of text, in this order.</p>` };
+  }
+  // Sticky notes in one run: the hook note first, then a note per line. Long lines with no label are direction, not a note.
+  if (sticky) {
+    if (spoken) return { keep: true, html: `<div class="board notes one">${x.hook ? `<div class="stk ttl">${esc(x.hook)}</div>` : ''}<div class="stk blank">Your notes go here: one note per point, a few words each, in your own handwriting.</div></div>` };
+    const N = L.filter(v => v[0] || v[1].length <= 70), tips = L.filter(v => !v[0] && v[1].length > 70);
+    return { html: `<div class="board notes one">${x.hook ? `<div class="stk ttl">${esc(x.hook)}</div>` : ''}${N.map((v, i) => `<div class="stk ${i % 2 ? 'b' : 'a'}">${v[0] ? `<small>${esc(v[0])}</small>` : ''}${esc(v[1])}</div>`).join('')}</div>${tips.map(v => `<p class="bnote">${esc(v[1])}</p>`).join('')}` };
+  }
+  // Text that sits on screen the whole time: one box, the way the screen reads.
+  if (onscr) { const same = (p, q) => String(p).replace(/\.$/, '') === String(q).replace(/\.$/, ''), T = !x.hook || (B.pts.length && same(B.pts[0], x.hook)) ? B.pts : [x.hook].concat(B.pts);
+    return { html: `<div class="board screens"><div class="scr one"><small>${T.length > 1 ? 'The text on screen, top to bottom' : 'On screen the whole time'}</small><p>${T.map(t => `<span class="ln">${esc(t)}</span>`).join('')}</p></div></div>` }; }
+  // A shot list: a moment of the day and what to film in it.
+  if (!spoken && L.length >= 3 && names.length === L.length && names.every(Boolean))
+    return { html: `<div class="board brank"><div class="btwrap"><table class="btbl"><thead><tr><th>When</th><th>What to film</th></tr></thead><tbody>${L.map(v => `<tr><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td></tr>`).join('')}</tbody></table></div></div>` };
+  return null;
+}
+/* The Brief section of a brief: the board when there is one, the numbered list when there is not. */
+function briefSec(x, B) {
+  if (!(B.pts.length || B.intro)) return '';
+  const bd = briefBoard(x, B), list = B.pts.length ? `<ol class="pts">${B.pts.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : '';
+  return `<div class="sec">Brief<button data-copyall="${esc(B.copy)}">Copy the text</button></div>` + (bd
+    ? `${B.intro ? `<p class="bintro">${esc(B.intro)}</p>` : ''}${bd.html}${bd.keep && list ? `<div class="script" style="margin-top:12px">${list}</div>` : ''}`
+    : `<div class="script">${B.intro ? `<span class="muted">${esc(B.intro)}</span>` : ''}${list}</div>`);
+}
 /* One brief inside a day: the hook, how to film it, the brief and the example video for its format. */
 function briefDrop(x) {
   const p = partOf(x), f = H.formats.find(f => f.id === x.format), B = briefParts(x), k = 'b:' + x.id;
@@ -483,10 +587,10 @@ function briefDrop(x) {
     <div class="bfbody brief">
     ${x.hook ? `<div class="sec">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="hookbig">${esc(x.hook)}</div>` : ''}
     ${B.how.length ? `<div class="sec">How to film it</div><div class="script">${B.how.map(esc).join('<br>')}</div>` : ''}
-    ${B.pts.length || B.intro ? `<div class="sec">Brief<button data-copyall="${esc(B.copy)}">Copy</button></div><div class="script">${B.intro ? `<span class="muted">${esc(B.intro)}</span>` : ''}${B.pts.length ? `<ol class="pts">${B.pts.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>` : ''}
-    <div class="sec">What it should look like${f ? ': ' + esc(f.name) : ''}</div>
-    ${f && vids(f.video_url).length ? embed1(f.video_url).replace('<div class="sec">Example video</div>', '') + (vids(f.video_url).length > 1 ? `<p style="margin:12px 0 0"><a href="#" data-format="${esc(f.id)}">See all ${vids(f.video_url).length} examples →</a></p>` : '') : '<p class="muted">Example video coming soon.</p>'}
+    ${briefSec(x, B)}
     <div class="bfact"><button class="btn sm ghost" data-script="${esc(x.id)}">Open the full brief: sound, caption and rules</button></div>
+    <div class="sec">Example videos${f ? ': ' + esc(f.name) : ''}</div>
+    ${(f && exRow(f.video_url)) || '<p class="muted">Example videos coming soon.</p>'}
     <div class="card" style="margin-top:14px;padding:4px 16px">${step('s:' + x.id, 'I filmed this one')}</div></div></details>`;
 }
 /* The week at a glance. A wheel of the days sits up and to the side: Whole week, or one day at a time. */
@@ -806,8 +910,8 @@ function weekFormats(wk) {
   if (!F.length) return h + `<div class="card"><p class="muted">Example videos for this week's formats will be added here.</p></div>`;
   return h + `<div class="grid2">${F.map(f => { const n = lines(f.text_hooks).length + lines(f.spoken_hooks).length; return `<div class="card fmtv">
     <h2>${esc(f.name)}</h2>${f.description ? `<p class="muted">${esc(f.description)}</p>` : ''}${f.tag ? `<span class="chip">${esc(f.tag)}</span>` : ''}
-    ${embed1(f.video_url) || '<p class="muted" style="margin-top:12px">Example video coming soon.</p>'}
-    ${n || f.script || vids(f.video_url).length > 1 ? `<p style="margin:14px 0 0"><a href="#" data-format="${esc(f.id)}">${vids(f.video_url).length > 1 ? `See all ${vids(f.video_url).length} examples and the hooks →` : 'See the hooks for this format →'}</a></p>` : ''}</div>`; }).join('')}</div>`;
+    ${exRow(f.video_url) || '<p class="muted" style="margin-top:12px">Example videos coming soon.</p>'}
+    ${n || f.script ? `<p style="margin:14px 0 0"><a href="#" data-format="${esc(f.id)}">See the hooks for this format →</a></p>` : ''}</div>`; }).join('')}</div>`;
 }
 
 // Sounds live in the Info tab as type "sound": title is the mood, body is one sound name per line.
@@ -817,22 +921,22 @@ function soundBank() {
   return `<div class="grid2">${S.map(x => `<div class="card"><h2>${esc(x.title)}</h2>${lines(x.body).map(n => `<button class="hook" data-copy="${esc(n)}"><span>${esc(n)}</span><small>Copy</small></button>`).join('')}</div>`).join('')}</div>`;
 }
 
-// A format's example videos: one per line, "link | what it is". embeds shows them all, embed1 just the first.
+// A format's example videos: one per line, "link | what it is".
 const vids = t => lines(t).map(l => { const i = l.indexOf('|'); return i < 0 ? [l.trim(), ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(v => safeUrl(v[0]));
-const embeds = t => vids(t).map(([u, n], i) => `${n ? `<p style="margin:${i ? 22 : 14}px 0 -8px"><b>Example ${i + 1}.</b> ${esc(n)}</p>` : ''}${embed(u)}`).join('');
-const embed1 = t => { const v = vids(t)[0]; return v ? (v[1] ? `<p class="muted" style="margin:12px 0 -8px">${esc(v[1])}</p>` : '') + embed(v[0]) : ''; };
-
-function embed(url) {
+/* One example as a box: the video itself, with what to notice written under it. */
+function vidBox(url) {
   const u = safeUrl(url); if (!u) return '';
-  let m, src = '', label = 'Open the example';
-  if ((m = u.match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/))) { src = `https://www.instagram.com/reel/${m[1]}/embed`; label = 'Watch on Instagram'; }
-  else if ((m = u.match(/tiktok\.com\/.*\/video\/(\d+)/))) { src = `https://www.tiktok.com/embed/v2/${m[1]}`; label = 'Watch on TikTok'; }
-  else if ((m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([\w-]{6,})/))) { src = `https://www.youtube.com/embed/${m[1]}`; label = 'Watch on YouTube'; }
-  else if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) { src = `https://drive.google.com/file/d/${m[1]}/preview`; label = 'Open in Drive'; }
-  const player = src ? `<div class="vid"><iframe src="${esc(src)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Example video"></iframe></div>`
-    : /\.(mp4|mov|webm)(\?|$)/i.test(u) ? `<div class="vid"><video src="${esc(u)}" controls playsinline preload="metadata"></video></div>` : '';
-  return `<div class="sec">Example video</div><div class="vidrow">${player}<a href="${esc(u)}" target="_blank" rel="noopener">${label} ↗</a></div>`;
+  let m, src = '';
+  /* Instagram plays inside the page. TikTok no longer does (it shows a "watch on TikTok" card), so a TikTok link opens TikTok instead. */
+  if ((m = u.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)/))) return `<div class="vid ig"><iframe src="https://www.instagram.com/reel/${m[1]}/embed/" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Example video"></iframe></div>`;
+  if ((m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([\w-]{6,})/))) src = `https://www.youtube.com/embed/${m[1]}`;
+  else if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) src = `https://drive.google.com/file/d/${m[1]}/preview`;
+  return src ? `<div class="vid"><iframe src="${esc(src)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Example video"></iframe></div>`
+    : /\.(mp4|mov|webm)(\?|$)/i.test(u) ? `<div class="vid"><video src="${esc(u)}" controls playsinline preload="metadata"></video></div>`
+    : `<a class="vid link" href="${esc(u)}" target="_blank" rel="noopener"><span>${/tiktok\.com/.test(u) ? 'Opens in TikTok' : 'Open the example'} ↗</span></a>`;
 }
+/* Every example for a format, side by side. Swipe across on a phone; wrap: stack them in rows instead. */
+const exRow = (t, wrap) => { const V = vids(t); return V.length ? `<div class="exrow${wrap ? ' wrap' : ''}">${V.map(([u, n], i) => `<figure class="exb">${vidBox(u)}<figcaption><b>Example ${i + 1}</b>${esc(n)}</figcaption></figure>`).join('')}</div>` : ''; };
 const hooks = (title, text) => { const l = lines(text); return l.length ? `<div class="sec">${title}<button data-copyall="${esc(l.join('\n'))}">Copy all</button></div>${l.map(x => `<button class="hook" data-copy="${esc(x)}"><span>${esc(x)}</span><small>Copy</small></button>`).join('')}` : ''; };
 
 function openModal(html) { clearTimeout(closeModal.t); $('#modal').innerHTML = html; void $('#modal').offsetWidth; $('#scrim').classList.add('on'); document.body.style.overflow = 'hidden'; }
@@ -840,7 +944,7 @@ function closeModal() { $('#scrim').classList.remove('on'); document.body.style.
 function openFormat(id) {
   const f = H.formats.find(x => x.id === id); if (!f) return;
   openModal(`<header><div><h3>${esc(f.name)} ${f.status ? `<span class="badge ${/active/i.test(f.status) ? 'active' : ''}" style="vertical-align:middle;margin-left:6px">${esc(f.status)}</span>` : ''}</h3><p>${esc(f.description)}</p></div><button class="x" data-close aria-label="Close">✕</button></header>
-    <div class="body">${embeds(f.video_url)}${f.tag ? `<div style="margin-top:12px"><span class="chip">${esc(f.tag)}</span></div>` : ''}
+    <div class="body">${vids(f.video_url).length ? `<div class="sec" style="margin-top:0">Example videos</div>${exRow(f.video_url, true)}` : ''}${f.tag ? `<div style="margin-top:12px"><span class="chip">${esc(f.tag)}</span></div>` : ''}
     ${hooks('Text hooks', f.text_hooks)}${hooks('Spoken hooks', f.spoken_hooks)}${hooks('Visual hooks', f.visual_hooks)}
     ${f.script ? `<div class="sec">Example script<button data-copyall="${esc(f.script)}">Copy</button></div><div class="script">${esc(f.script)}</div>` : ''}</div>`);
 }
@@ -853,11 +957,11 @@ function openScript(id) {
     ${x.hook ? `<div class="sec" style="margin-top:0">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="hookbig">${esc(x.hook)}</div>` : ''}
     ${f ? `<div class="sec">Format</div><div class="script"><b>${esc(f.name)}</b><br><span class="muted">${esc(f.description)}</span></div>` : ''}
     ${how.length ? `<div class="sec">How to film it</div><div class="script">${how.map(esc).join('<br>')}</div>` : ''}
-    ${pts.length || intro ? `<div class="sec">Brief<button data-copyall="${esc(copyBrief)}">Copy</button></div><div class="script">${intro ? `<span class="muted">${esc(intro)}</span>` : ''}${pts.length ? `<ol class="pts">${pts.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>` : ''}
+    ${briefSec(x, briefParts(x))}
     ${sound ? `<div class="sec">Sound</div><div class="script">${esc(sound)}</div>` : ''}
     ${x.caption ? `<div class="sec">Caption<button data-copyall="${esc(x.caption)}">Copy</button></div><div class="script">${esc(x.caption)}</div>` : ''}
     ${rules.length ? `<div class="sec">Rules</div><ul class="rules">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
-    ${f && vids(f.video_url).length ? `<div class="sec">Example of this format</div>${embed1(f.video_url).replace('<div class="sec">Example video</div>', '')}<p style="margin:12px 0 0"><a href="#" data-format="${esc(f.id)}">See all the ${esc(f.name)} examples →</a></p>` : ''}
+    ${f && vids(f.video_url).length ? `<div class="sec">Example videos: ${esc(f.name)}</div>${exRow(f.video_url)}` : ''}
     ${url ? `<p style="margin:16px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener">Open the full brief ↗</a></p>` : ''}
     <div class="card" style="margin-top:18px;padding:4px 16px">${step('s:' + x.id, 'I filmed this one')}</div></div>`);
 }
