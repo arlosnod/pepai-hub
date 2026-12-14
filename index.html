@@ -125,12 +125,37 @@
   .btn:hover{filter:brightness(1.12)} .btn:active{transform:scale(.98)}
   .x{transition:background .2s,color .2s,transform .3s var(--ease)} .x:hover{background:var(--card2);color:var(--fg);transform:rotate(90deg)}
   .tbl tbody tr{transition:background .2s}
-  .pace{display:flex;align-items:center;gap:16px;border-radius:var(--r);padding:16px 20px;margin-bottom:20px;border:1px solid var(--line);background:var(--card)}
-  .pace em{font-style:normal;font-size:30px;font-weight:700;letter-spacing:-1px;min-width:40px;text-align:center;line-height:1}
-  .pace b{display:block;font-size:17px;font-weight:700;letter-spacing:-.2px} .pace span{display:block;color:var(--fg2);font-size:13.5px;margin-top:3px;line-height:1.45}
-  .pace.ok{background:var(--ok-soft);border-color:rgba(74,222,128,.25)} .pace.ok em,.pace.ok b{color:var(--ok)}
-  .pace.warn{background:var(--warn-soft);border-color:rgba(251,191,36,.3)} .pace.warn em,.pace.warn b{color:var(--warn)}
-  .pace.bad{background:var(--bad-soft);border-color:rgba(240,135,122,.35)} .pace.bad em,.pace.bad b{color:var(--bad)}
+  .track{padding:22px 24px}
+  .tk-top{margin:0 0 16px;font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.25}
+  .tk-hero{display:flex;align-items:center;gap:24px;padding-bottom:18px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .tk-hero .herotxt p{margin:4px 0 0;font-size:14px;line-height:1.5}
+  .tk-note{margin:12px 0 0;color:var(--fg3);font-size:12px}
+  .wknav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px} .wknav b{font-size:15px;font-weight:600;text-align:center} .wknav b small{display:block;color:var(--fg3);font-size:12px;font-weight:500}
+  .wknav button{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.06);font-size:20px;line-height:1;color:var(--fg2);transition:background .2s} .wknav button:hover{background:rgba(255,255,255,.12)} .wknav button:disabled{opacity:.25;pointer-events:none}
+  .wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .wd{border-radius:14px;background:rgba(255,255,255,.04);padding:10px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;transition:background .2s,transform .2s var(--ease)} .wd:hover{filter:brightness(1.25)} .wd:active{transform:scale(.96)}
+  .wd em{font-style:normal;font-size:11px;font-weight:600;color:var(--fg3);text-transform:uppercase;letter-spacing:.6px} .wd b{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+  .wd i{font-style:normal;font-size:11px;font-weight:600;color:var(--fg3);white-space:nowrap}
+  .wd.ok{background:var(--ok-soft)} .wd.warn{background:var(--warn-soft)} .wd.bad{background:var(--bad-soft)}
+  .wd.ok i{color:var(--ok)} .wd.warn i{color:var(--warn)} .wd.bad i{color:var(--bad)} .wd.todo i{color:var(--pri-text)} .wd.fut b,.wd.off b{color:var(--fg3);font-weight:500}
+  .wd.now{box-shadow:inset 0 0 0 1.5px rgba(167,139,250,.6)}
+  .ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 10px} .ghead .eyebrow{margin:0} .ghead button{color:var(--pri-text);font-weight:600;font-size:13px}
+  .glance{display:grid;grid-template-columns:minmax(0,1fr);gap:8px} #wkbox{min-width:0}
+  details.day{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .25s} details.day[open]{border-color:var(--line2)} details.day.now{border-color:rgba(139,92,246,.5)}
+  details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px} details summary::-webkit-details-marker{display:none}
+  details.day > summary{padding:15px 18px}
+  .dn{flex:none;min-width:108px} .dn b{display:block;font-size:16px;font-weight:650;letter-spacing:-.2px} .dn small{color:var(--fg3);font-size:12px}
+  .dsum{flex:1;min-width:0;color:var(--fg2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chev{flex:none;width:9px;height:9px;border-right:2px solid var(--fg3);border-bottom:2px solid var(--fg3);transform:rotate(45deg);transition:transform .3s var(--ease);margin:0 4px 4px 2px} details[open] > summary .chev{transform:rotate(225deg);margin-bottom:-4px}
+  .daybody{padding:0 18px 18px;border-top:1px solid rgba(255,255,255,.06)} .daybody > .sec{margin-top:16px}
+  details.bf{border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:8px;overflow:hidden} details.bf[open]{border-color:rgba(139,92,246,.45)}
+  details.bf > summary{padding:13px 14px;flex-wrap:wrap;gap:8px 10px} details.bf .num{color:var(--pri-text);font-weight:700;font-size:13px} details.bf .ttl{font-weight:600;flex:1;min-width:120px}
+  .bfbody{padding:0 14px 14px;border-top:1px solid rgba(255,255,255,.06)} .bfbody > .sec:first-child{margin-top:14px}
+  .bfact{margin-top:14px} .dayv{padding:8px 16px;background:var(--card2)} .gfoot{margin-top:12px}
+  .wtabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 6px;padding-bottom:4px;scrollbar-width:none} .wtabs::-webkit-scrollbar{display:none}
+  .wtabs button{flex:none;text-align:left;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s} .wtabs button b{display:block;font-size:15px;font-weight:650;color:var(--fg)} .wtabs button small{font-size:12px;color:var(--fg3)}
+  .wtabs button.on{border-color:var(--pri);background:var(--pri-soft)} .wtabs button.on small{color:var(--pri-text)}
+  @media (max-width:640px){.track{padding:18px 16px} .tk-hero{gap:16px} .tk-top{font-size:18px} .wk7{gap:4px} .wd{padding:8px 0 7px;border-radius:11px} .wd i{font-size:9px} .wd b{font-size:15px} .wd em{font-size:10px;letter-spacing:.2px} .dn{flex:1;min-width:0} .dsum{display:none} details.day > summary{padding:14px;gap:8px} .daybody{padding:0 12px 14px}}
   .preview{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:16px}
   .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,10px);background:#fff;color:#111;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s,transform .4s var(--ease);pointer-events:none;z-index:30}
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -357,16 +382,17 @@ function status(h) {
     return { phase: 'warmup', t, dayNum, all, done, todays, late };
   }
   const perDay = Math.max(1, Math.min(4, +c.videos_per_day || 2)), firstPost = addDays(c.start_date, WARMUP_DAYS);
-  const ws = weekStart(t), from = ws < firstPost ? firstPost : ws, we = addDays(ws, 6);
+  const ws = weekMon(t), from = ws < firstPost ? firstPost : ws, we = addDays(ws, 6);
   const target = (diff(we, from) + 1) * perDay, vids = [...Array(perDay)].map((_, i) => 'v' + (i + 1));
   const P = h.posts || {}, isUp = (d, v) => !!(P[`${d}:${v}`] || h.checks[`p:${d}:${v}`]), missed = [];
   let posted = 0, behind = 0;
-  for (let d = from; d <= t; d = addDays(d, 1)) vids.forEach(v => { if (isUp(d, v)) posted++; else if (d !== t) { behind++; missed.push({ d, v }); } });
+  for (let d = from; d <= t; d = addDays(d, 1)) { for (let n = 1; n <= 4; n++) if (isUp(d, 'v' + n)) posted++; vids.forEach(v => { if (!isUp(d, v) && d !== t) { behind++; missed.push({ d, v }); } }); }
   const todayLeft = vids.filter(v => !isUp(t, v)).length;
   /* Running pace since the first posting day, carried across weeks: everything due before today against every video posted so far.
-     A late or extra video counts the same as an on-time one, so posting more than the daily number catches a creator up. */
+     A late or extra video counts the same as an on-time one, so posting more than the daily number catches a creator up.
+     A video posted early, during the warm up, counts as well. */
   let got = 0;
-  for (let d = firstPost; d <= t; d = addDays(d, 1)) for (let n = 1; n <= 4; n++) if (P[`${d}:v${n}`] || h.checks[`p:${d}:v${n}`]) got++;
+  for (let d = c.start_date; d <= t; d = addDays(d, 1)) for (let n = 1; n <= 4; n++) if (P[`${d}:v${n}`] || h.checks[`p:${d}:v${n}`]) got++;
   const due = diff(t, firstPost) * perDay, pace = { since: firstPost, due, posted: got, behind: Math.max(0, due - got), need: Math.max(0, due + perDay - got) };
   return { phase: 'posting', t, dayNum, perDay, we, target, vids, posted, behind, todayLeft, missed, pace };
 }
@@ -378,14 +404,92 @@ function head(title, sub, pill) {
   return `<div class="top"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${pill ? `<span class="pill ${pill[0]}">${esc(pill[1])}</span>` : ''}</div>`;
 }
 
-/* The first thing on Home once posting has started: on pace or how many videos behind, counted from the first posting day. */
-function paceBanner(s) {
-  if (s.phase !== 'posting') return '';
-  const p = s.pace, n = p.behind, who = ADMIN ? esc((H.creator.name || 'This creator').split(' ')[0]) + ' is' : 'You are', vid = k => k + ' video' + (k === 1 ? '' : 's');
-  const sofar = p.due ? `${p.posted} of ${p.due} posted since ${esc(nice(p.since))}, at ${s.perDay} a day.` : 'First posting day.';
-  if (!n) return `<div class="pace ok"><em>✓</em><div><b>${who} on pace</b><span>${p.posted > p.due && p.due ? `${p.posted} posted, ${p.due} were due before today.` : sofar} ${p.need ? `${p.need} to post today.` : 'Done for today.'}</span></div></div>`;
-  const fix = p.need <= s.perDay + 2 ? `Post ${p.need} today to be fully caught up.` : `Every extra video counts: one extra a day closes the gap in ${n} days.`;
-  return `<div class="pace ${n > s.perDay * 2 ? 'bad' : 'warn'}"><em>${n}</em><div><b>${who} ${vid(n)} behind pace</b><span>${sofar} ${fix}</span></div></div>`;
+/* ---------- Home: the on track rating, the week strip and the week at a glance ---------- */
+const weekMon = s => addDays(s, -((parse(s).getDay() + 6) % 7)); /* the Monday */
+const wdName = s => parse(s).toLocaleDateString(undefined, { weekday: 'long' });
+const md = s => parse(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+const vidn = k => k + ' video' + (k === 1 ? '' : 's');
+const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '');
+/* Titles look like "Day 3 short: The tiredness". */
+const partOf = x => { const m = /^Day (\d+) (short|long):\s*(.*)$/i.exec(x.title || ''); return m ? { day: +m[1], kind: m[2].toLowerCase(), name: m[3] } : null; };
+const byKind = (a, b) => (partOf(a).kind === 'short' ? 0 : 1) - (partOf(b).kind === 'short' ? 0 : 1);
+/* Briefs land on Sunday for the week that starts on Monday. Day 1 is that Monday, or the creator's first posting day when that comes later. */
+const weekBase = ws => { const mon = addDays(ws, 1), sd = H.creator.start_date, fp = isDate(sd) ? addDays(sd, WARMUP_DAYS) : ''; return fp > mon ? fp : mon; };
+const briefDate = x => { const p = partOf(x); return p && isDate(x.week_start) ? addDays(weekBase(x.week_start), p.day - 1) : ''; };
+/* The briefs for one date. When two weeks land on the same date, the newer week wins. */
+function briefsOn(d) { const L = H.scripts.filter(x => briefDate(x) === d); if (!L.length) return L; const w = L.map(x => x.week_start).sort().pop(); return L.filter(x => x.week_start === w).sort(byKind); }
+/* A brief is stored as four text fields; split them into clear parts so it reads top to bottom. */
+function briefParts(x) {
+  const showL = lines(x.show).filter(l => !/^Format:/i.test(l)), sl = showL.filter(l => /^Sound/i.test(l)).join(' '), sname = sl.replace(/^Sound[^:]*:\s*/i, '');
+  const sound = !sl ? '' : /none needed/i.test(sl) ? sname.charAt(0).toUpperCase() + sname.slice(1) : (/quiet/i.test(sl) ? 'Keep it quiet under your voice. ' : '') + 'Pick one: ' + sname;
+  const how = showL.filter(l => !/^Sound/i.test(l));
+  const [bodyRaw, rulesRaw] = String(x.script || '').split(/\n\s*Rules:\s*/i);
+  const bl = lines(bodyRaw), intro = bl.length && !/^•/.test(bl[0]) ? bl[0] : '', pts = bl.slice(intro ? 1 : 0).map(l => l.replace(/^•\s*/, '')).filter(l => l !== x.hook);
+  const rules = String(rulesRaw || '').split(/\.\s+/).map(r => r.replace(/\.$/, '').trim()).filter(Boolean).map(r => r.charAt(0).toUpperCase() + r.slice(1));
+  return { sound, how, intro, pts, rules, copy: [x.hook].concat(pts).join('\n') };
+}
+/* Which week the strip and the glance show (0 is this week), and which drop downs are open. Kept here so a refresh does not close them. */
+let wkOff = 0, glanceFor = '';
+const openSet = new Set();
+document.addEventListener('toggle', e => { const k = e.target && e.target.dataset && e.target.dataset.open; if (k) { if (e.target.open) openSet.add(k); else openSet.delete(k); } }, true);
+const shownWeek = s => { const mon = addDays(weekMon(s.t), wkOff * 7); return [...Array(7)].map((_, i) => addDays(mon, i)); };
+
+/* The rating: videos posted so far against the videos due so far. Then this week, day by day. */
+function trackCard(s) {
+  const c = H.creator, p = s.pace, fp = p.since, t = s.t, per = s.perDay, D = shownWeek(s), mon = D[0];
+  const name = esc((c.name || 'This creator').split(' ')[0]);
+  const pc = p.due ? Math.min(100, Math.round(p.posted / p.due * 100)) : 100, tn = !p.behind ? 'ok' : p.behind > per * 2 ? 'bad' : 'warn';
+  const target = D.filter(d => d >= fp).length * per, got = D.filter(d => d <= t).reduce((n, d) => n + dayPosts(d).length, 0), left = Math.max(0, target - got);
+  const label = wkOff === 0 ? 'This week' : wkOff === -1 ? 'Last week' : wkOff === 1 ? 'Next week' : 'Week of ' + md(mon);
+  const top = !target ? `${label} is warm up. No posting yet.`
+    : wkOff === 0 ? (left ? `${ADMIN ? name + ' has' : 'You have'} ${left} of ${target} videos left to complete this week` : `All ${target} videos for this week are done`)
+    : wkOff < 0 ? `${label}: ${got} of ${target} videos posted` : `${label}: ${target} videos to post`;
+  const word = !p.behind ? 'On track' : 'Behind by ' + vidn(p.behind);
+  const sofar = p.due ? `${p.posted} posted so far. ${p.due} were due by the end of yesterday, at ${per} a day since ${esc(nice(fp))}.` : `First posting day. ${per} videos to post today.`;
+  const fix = !p.due ? '' : !p.behind ? (p.need ? `${vidn(p.need)} to post today.` : 'Done for today.') : p.need <= per + 2 ? `Post ${p.need} today to be fully caught up.` : `Every extra video counts: one extra a day closes the gap in ${p.behind} days.`;
+  const cell = d => { const k = dayPosts(d).length, post = d >= fp;
+    const cls = d > t ? 'fut' : d < c.start_date ? 'off' : !post ? (k ? 'ok' : 'warm') : k >= per ? 'ok' : k ? 'warn' : d === t ? 'todo' : 'bad';
+    const txt = d < c.start_date ? '' : !post && !k ? 'Warm up' : d > t ? per + ' due' : `${k} of ${per}`;
+    return `<button class="wd ${cls}${d === t ? ' now' : ''}" data-gday="${d}" aria-label="${esc(nice(d))}${txt ? ', ' + esc(txt) : ''}"><em>${esc(parse(d).toLocaleDateString(undefined, { weekday: 'short' }))}</em><b>${parse(d).getDate()}</b><i>${esc(txt)}</i></button>`; };
+  const canPrev = mon > weekMon(c.start_date), canNext = wkOff < 0 || (wkOff === 0 && H.scripts.some(x => briefDate(x) > D[6]));
+  return `<div class="eyebrow" style="margin-top:0">On track rating</div><div class="card track">
+    <h2 class="tk-top">${top}</h2>
+    <div class="tk-hero"><span class="ring big ${tn}" style="--p:${pc}"><b>${pc}%</b></span><div class="herotxt"><b class="${tn}">${word}</b><p>${sofar} ${fix}</p></div></div>
+    <div class="wknav"><button data-wk="-1" ${canPrev ? '' : 'disabled'} aria-label="Previous week">‹</button><b>${esc(label)}<small>${esc(md(mon))} to ${esc(md(D[6]))}</small></b><button data-wk="1" ${canNext ? '' : 'disabled'} aria-label="Next week">›</button></div>
+    <div class="wk7">${D.map(cell).join('')}</div>
+    <p class="tk-note">Your on track rating is the share of the videos due so far that you have posted. Tap a day to open it below.</p></div>`;
+}
+/* One brief inside a day: the hook, how to film it, the brief and the example video for its format. */
+function briefDrop(x) {
+  const p = partOf(x), f = H.formats.find(f => f.id === x.format), B = briefParts(x), k = 'b:' + x.id;
+  return `<details class="bf" data-open="${esc(k)}" ${openSet.has(k) ? 'open' : ''}><summary><span class="num">${p.kind === 'short' ? 'Short' : 'Long'}</span><span class="ttl">${esc(p.name)}</span><span class="chip">${esc((f && f.name) || x.format || 'Brief')}</span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}<span class="chev"></span></summary>
+    <div class="bfbody brief">
+    ${x.hook ? `<div class="sec">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="hookbig">${esc(x.hook)}</div>` : ''}
+    ${B.how.length ? `<div class="sec">How to film it</div><div class="script">${B.how.map(esc).join('<br>')}</div>` : ''}
+    ${B.pts.length || B.intro ? `<div class="sec">Brief<button data-copyall="${esc(B.copy)}">Copy</button></div><div class="script">${B.intro ? `<span class="muted">${esc(B.intro)}</span>` : ''}${B.pts.length ? `<ol class="pts">${B.pts.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>` : ''}
+    <div class="sec">What it should look like${f ? ': ' + esc(f.name) : ''}</div>
+    ${f && vids(f.video_url).length ? embed1(f.video_url).replace('<div class="sec">Example video</div>', '') + (vids(f.video_url).length > 1 ? `<p style="margin:12px 0 0"><a href="#" data-format="${esc(f.id)}">See all ${vids(f.video_url).length} examples →</a></p>` : '') : '<p class="muted">Example video coming soon.</p>'}
+    <div class="bfact"><button class="btn sm ghost" data-script="${esc(x.id)}">Open the full brief: sound, caption and rules</button></div>
+    <div class="card" style="margin-top:14px;padding:4px 16px">${step('s:' + x.id, 'I filmed this one')}</div></div></details>`;
+}
+/* The week, one drop down per day: that day's briefs (each opens again) and the videos posted that day. */
+function glance(s) {
+  const c = H.creator, t = s.t, fp = s.pace.since, per = s.perDay, D = shownWeek(s);
+  const day = d => { const B = briefsOn(d), K = dayPosts(d), k = K.length, post = d >= fp, key = 'd:' + d;
+    const pill = d < c.start_date ? '' : !post && !k ? '<span class="pill info">Warm up</span>' : d > t ? `<span class="pill info">${per} to post</span>` : `<span class="pill ${k >= per ? 'ok' : k ? 'warn' : d === t ? 'info' : 'bad'}">${k} of ${per} posted</span>`;
+    let vid = '';
+    if (d <= t && d >= c.start_date && (post || k)) { const n = Math.max(post ? per : 0, k ? +K[k - 1].slice(1) : 0); for (let v = 1; v <= n; v++) vid += slot(d, 'v' + v, 'Video ' + v); }
+    const body = (B.length ? `<div class="sec">${d === t ? "Today's briefs" : 'The briefs'}: tap one to open it</div>${B.map(briefDrop).join('')}`
+        : `<p class="muted" style="margin-top:14px">${d < c.start_date ? 'Before your start date.' : !post ? 'Warm up day. No posting.' : d >= t ? (H.scripts.some(x => briefDate(x) > d) ? 'No new brief for this day. Use it to catch up or to film ahead.' : 'The briefs for this day are not up yet. New briefs land every Sunday.') : 'No brief was set for this day.'}</p>`)
+      + (vid ? `<div class="sec">${d === t ? 'Your videos today' : 'Your videos'}</div><div class="card dayv">${vid}</div>` : '');
+    return `<details class="day${d === t ? ' now' : ''}" data-open="${key}" ${openSet.has(key) ? 'open' : ''}><summary><span class="dn"><b>${esc(wdName(d))}</b><small>${esc(md(d))}${d === t ? ' · Today' : ''}</small></span><span class="dsum">${esc(B.map(x => partOf(x).name).join(' · '))}</span>${pill}<span class="chev"></span></summary><div class="daybody">${body}</div></details>`; };
+  return `<div class="ghead"><div class="eyebrow">Your week at a glance</div><button data-view="scripts">All briefs for the week →</button></div><div class="glance">${D.map(day).join('')}</div>
+    <div class="gfoot"><button class="btn sm ghost" data-view="scripts">See every brief for the week, and download them</button></div>`;
+}
+function weekBox(s) {
+  const who = (H.creator.name || '') + '|' + s.t;
+  if (glanceFor !== who) { glanceFor = who; wkOff = 0; openSet.clear(); openSet.add('d:' + s.t); }
+  return trackCard(s) + glance(s);
 }
 
 function viewToday(s) {
@@ -402,13 +506,7 @@ function viewToday(s) {
       <div class="bar"><i style="width:${s.all.length ? s.done / s.all.length * 100 : 0}%"></i></div>
       <div class="eyebrow">Today</div><div class="card">${s.late.map(x => step('w:' + x.key, x.text, 'From day ' + x.day)).join('')}${s.todays.map(x => step('w:' + x.key, x.text)).join('') || '<p class="muted">Nothing listed for today.</p>'}</div>`;
   }
-  const pb = s.pace.behind, st = pb > 0 ? [pb > s.perDay * 2 ? 'bad' : 'warn', `Behind by ${pb}`] : s.todayLeft === 0 ? ['ok', 'On track, done for today'] : ['info', `On track, ${s.todayLeft} to post today`];
-  const wk = weekScripts(s.t), filmed = wk.filter(x => H.checks['s:' + x.id]).length;
-  return head('This week', `${s.perDay} videos a day, each posted to Instagram, TikTok and Facebook.`, st) +
-    `<div class="stats">${stat('Posted this week', `${s.posted}<small> / ${s.target}</small>`, `${Math.max(0, s.target - s.posted)} to go`)}${stat('Today', `${s.perDay - s.todayLeft}<small> / ${s.perDay}</small>`, s.todayLeft ? 'Still to post' : 'Done')}${stat('Behind', String(pb), pb ? 'Since ' + nice(s.pace.since) : 'Nothing missed')}${stat('Briefs filmed', `${filmed}<small> / ${wk.length}</small>`, `Week ends ${nice(s.we)}`)}</div>
-    <div class="bar"><i style="width:${Math.min(100, s.posted / s.target * 100)}%"></i></div>
-    <div class="eyebrow">Today</div><div class="card">${s.vids.map((v, i) => slot(s.t, v, 'Video ' + (i + 1))).join('')}</div>
-    ${s.missed.length && pb > 0 && !H.creator.linked ? `<div class="eyebrow">Catch up from earlier this week</div><div class="card">${s.missed.map(m => slot(m.d, m.v, nice(m.d) + ', video ' + m.v.slice(1))).join('')}</div>` : ''}`;
+  return '';
 }
 
 // One video. Creators linked to SideShift are counted on their own once the video is live; everyone else pastes the link.
@@ -430,12 +528,6 @@ function openFmt(url) {
     <form class="body" data-form="Fmt" data-id="${esc(url)}"><label class="field"><span>Format</span><select name="format"><option value="">No format</option>${ADMIN.formats.map(f => `<option value="${esc(f.id)}" ${f.id === cur ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>
     <div class="actions"><span></span><button class="btn sm">Save</button></div></form>`);
 }
-// Home: the approval rating, large. The batch by batch breakdown lives on the Approval page.
-function approvalHero() {
-  const a = rate(H.approval), t = tone(a.pct), word = { ok: 'Strong', warn: 'Needs work', bad: 'Low', none: 'No rating yet' }[t];
-  return `<div class="eyebrow">Approval rating</div><div class="card hero"><span class="ring big ${t}" style="--p:${a.pct == null ? 0 : a.pct}"><b>${a.pct == null ? '·' : a.pct + '%'}</b></span>
-    <div class="herotxt"><b class="${t}">${word}</b><p>${a.reviewed ? `${a.approved} of ${a.reviewed} reviewed videos approved` : 'Your rating shows here once your first batch is reviewed.'}${a.pending ? `. ${a.pending} waiting for review` : ''}</p><button class="btn sm ghost" data-view="approval">See every batch</button></div></div>`;
-}
 // Home: totals from SideShift, plus engagement rate against the creator's best video and the campaign average.
 function statsCard() {
   const s = H.stats || {}, n = k => +s[k] || 0, has = n('views') > 0;
@@ -451,21 +543,8 @@ function topVideos() {
   const T = (ADMIN ? ADMIN.top : H.top) || [], app = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' };
   return `<div class="eyebrow">Top videos from all creators</div><div class="card">${T.map((v, i) => { const u = safeUrl(v.url); return u ? `<div class="slot top"><span class="rank">${i + 1}</span><div><b>${esc(views(+v.views || 0))} views</b><small>${esc(v.name)} on ${esc(app[v.platform] || 'social')}${v.date ? ', ' + esc(nice(v.date)) : ''}</small>${vmeta(v)}</div><a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">Watch</a></div>` : ''; }).join('') || '<p class="muted">The most viewed videos from every creator show up here once posting starts, so you can see what is working and learn from each other.</p>'}</div>`;
 }
-// The four stages of the program, across the top of the home page. Each bar fills as its tasks get done.
 // Review is not about posting: it is done when the campaign manager has left review notes (a guide entry of type review).
 const reviews = () => H.info.filter(x => x.type === 'review');
-function stages() {
-  const c = H.creator, ok = /^\d{4}-\d\d-\d\d$/.test(c.start_date), t = today(), per = Math.max(1, Math.min(4, +c.videos_per_day || 2));
-  const fp = ok ? addDays(c.start_date, WARMUP_DAYS) : '', done = H.steps.filter(x => H.checks['w:' + x.key]).length, tgt = 7 * per, rv = reviews().length;
-  const count = from => { let n = 0; for (let i = 0; i < 7; i++) { const d = addDays(from, i); for (let v = 1; v <= per; v++) if (H.posts[`${d}:v${v}`] || H.checks[`p:${d}:v${v}`]) n++; } return n; };
-  const p1 = ok ? count(fp) : 0, p2 = ok ? count(addDays(fp, 7)) : 0, cur = !ok || t < fp ? 0 : t < addDays(fp, 7) ? 1 : rv ? 3 : 2;
-  const list = [['Warming', H.steps.length ? done / H.steps.length : 0, `${done} of ${H.steps.length} steps`],
-    ['First posts', p1 / tgt, `${p1} of ${tgt} videos`],
-    ['Review', rv ? 1 : 0, rv ? 'Your review is in' : cur === 2 ? 'Being reviewed' : 'From your campaign manager'],
-    ['Week 2 posts', p2 / tgt, `${p2} of ${tgt} videos`]];
-  return `<div class="mile" aria-label="Your progress through the program"><div class="mtrack">${list.map(([n, p], i) => `<div class="seg ${i === cur ? 'on' : i < cur ? 'past' : ''}"><i style="width:${Math.round(Math.min(1, p) * 100)}%"></i></div>`).join('')}</div>
-    <div class="mlabels">${list.map(([n, p, d], i) => `<div class="${i === cur ? 'on' : i < cur ? 'past' : ''}"><b>${n}</b><span>${d}</span></div>`).join('')}</div></div>`;
-}
 // A comment from the campaign manager on one video. The admin adds or edits it from the creator's page.
 function noteOf(url) {
   if (!url) return '';
@@ -496,7 +575,7 @@ function cycleCard() {
   if (t < fp) return `<div class="eyebrow">Your cycle</div><div class="card"><div class="cyc"><b>Cycle 1 starts ${esc(nice(fp))}</b><span>${CYCLE_VIDEOS} videos in ${CYCLE_DAYS} days</span></div><div class="bar" style="margin-top:12px"><i style="width:0%"></i></div></div>`;
   const n = Math.floor(diff(t, fp) / CYCLE_DAYS), from = addDays(fp, n * CYCLE_DAYS), end = addDays(from, CYCLE_DAYS - 1), left = diff(end, t);
   let posted = 0;
-  for (let i = 0; i < CYCLE_DAYS; i++) { const d = addDays(from, i); for (let v = 1; v <= 4; v++) if (H.posts[`${d}:v${v}`] || H.checks[`p:${d}:v${v}`]) posted++; }
+  for (let d = n === 0 ? c.start_date : from; d <= end; d = addDays(d, 1)) for (let v = 1; v <= 4; v++) if (H.posts[`${d}:v${v}`] || H.checks[`p:${d}:v${v}`]) posted++;
   const togo = Math.max(0, CYCLE_VIDEOS - posted);
   return `<div class="eyebrow">Your cycle</div><div class="card"><div class="cyc"><b>Cycle ${n + 1}: ${togo ? `${togo} video${togo === 1 ? '' : 's'} left` : 'all ' + CYCLE_VIDEOS + ' videos done'}</b><span>${left === 0 ? 'Last day' : left + ` day${left === 1 ? '' : 's'} left`}, ends ${esc(nice(end))}</span></div>
     <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, posted / CYCLE_VIDEOS * 100)}%"></i></div><div class="cyc" style="margin-top:8px"><span>${posted} of ${CYCLE_VIDEOS} videos posted</span><span>Day ${CYCLE_DAYS - left} of ${CYCLE_DAYS}</span></div></div>`;
@@ -513,15 +592,15 @@ function calInner() {
   for (let i = 0; i < lead; i++) cells += '<span></span>';
   for (let n = 1; n <= dim; n++) {
     const d = calMonth + '-' + pad2(n), k = dayPosts(d).length;
-    const cls = d > t ? 'fut' : d < c.start_date ? 'off' : d < fp ? 'warm' : k >= per ? 'ok' : k ? 'warn' : 'bad';
-    cells += `<button class="cd ${cls}${d === calDay ? ' sel' : ''}${d === t ? ' now' : ''}" data-cal="${d}" aria-label="${esc(nice(d))}${d >= fp && d <= t ? ', ' + k + ' posted' : ''}"><b>${n}</b><i>${d >= fp && d <= t ? (k ? '<u></u>'.repeat(k) : '<s></s>') : ''}</i></button>`;
+    const cls = d > t ? 'fut' : d < c.start_date ? 'off' : d < fp ? (k ? 'ok' : 'warm') : k >= per ? 'ok' : k ? 'warn' : 'bad';
+    cells += `<button class="cd ${cls}${d === calDay ? ' sel' : ''}${d === t ? ' now' : ''}" data-cal="${d}" aria-label="${esc(nice(d))}${d >= fp && d <= t ? ', ' + k + ' posted' : ''}"><b>${n}</b><i>${d <= t && (d >= fp || k) ? (k ? '<u></u>'.repeat(k) : '<s></s>') : ''}</i></button>`;
   }
   const d = calDay, k = dayPosts(d), name = d === t ? 'Today' : d === addDays(t, -1) ? 'Yesterday' : d === addDays(t, 1) ? 'Tomorrow' : nice(d);
   let sub, list = '';
   if (d < c.start_date) sub = 'Before your start date.';
-  else if (d < fp) sub = 'Warm up day. No posting.';
+  else if (d < fp && !k.length) sub = 'Warm up day. No posting.';
   else if (d > t) sub = `Coming up. ${per} videos to post.`;
-  else { sub = k.length ? `${k.length} of ${per} posted` : 'No post'; const n = Math.max(per, k.length ? +k[k.length - 1].slice(1) : 0); for (let v = 1; v <= n; v++) list += slot(d, 'v' + v, 'Video ' + v); }
+  else { sub = d < fp ? vidn(k.length) + ' posted early. It counts.' : k.length ? `${k.length} of ${per} posted` : 'No post'; const n = Math.max(d < fp ? 0 : per, k.length ? +k[k.length - 1].slice(1) : 0); for (let v = 1; v <= n; v++) list += slot(d, 'v' + v, 'Video ' + v); }
   const title = parse(first).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   return `<div class="calhd"><button data-calnav="-1" aria-label="Previous month">‹</button><b>${esc(title)}</b><button data-calnav="1" aria-label="Next month">›</button></div>
     <div class="cal calwk">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<em>${x}</em>`).join('')}</div><div class="cal">${cells}</div>
@@ -546,21 +625,108 @@ function postLog() {
   return `<div class="eyebrow">Every post link (${all.length})</div><div class="card">${all.map(([k, u]) => `<div class="slot done"><span class="mark">✓</span><div><b>${esc(nice(k.slice(0, 10)))}, video ${esc(k.slice(12))}</b><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/, ''))}</a>${noteOf(u)}</div></div>`).join('') || '<p class="muted">No links submitted yet.</p>'}</div>`;
 }
 
+/* Briefs: one tab per week, each week laid out day by day, with a PDF of the whole week. */
+let briefWeek = '';
+const weeksOf = () => [...new Set(H.scripts.map(x => x.week_start).filter(isDate))].sort();
+/* The dates a week's briefs are live on the calendar (a later week takes over any date they share). */
+const liveDates = w => [...new Set(H.scripts.filter(x => x.week_start === w).map(briefDate).filter(d => d && briefsOn(d).some(x => x.week_start === w)))].sort();
 function viewScripts(s) {
-  const wk = weekScripts(s.t), fmt = id => (H.formats.find(f => f.id === id) || {}).name;
-  const h = head("This week's briefs", 'Two videos a day: one short and one long. New briefs every Sunday.');
-  // Titles look like "Day 3 short: The tiredness". Group by day so each day shows its one short and its one long.
-  const part = x => { const m = /^Day (\d+) (short|long):\s*(.*)$/i.exec(x.title || ''); return m ? { day: +m[1], kind: m[2].toLowerCase(), name: m[3] } : null; };
+  const W = weeksOf(), cur = (weekScripts(s.t)[0] || {}).week_start || W[W.length - 1] || '';
+  if (!W.includes(briefWeek)) briefWeek = cur;
+  const wk = H.scripts.filter(x => x.week_start === briefWeek), n = W.indexOf(briefWeek) + 1, base = briefWeek ? weekBase(briefWeek) : '';
+  const tabs = W.length ? `<div class="wtabs" role="tablist">${W.map((w, i) => { const L = liveDates(w); return `<button role="tab" class="${w === briefWeek ? 'on' : ''}" aria-selected="${w === briefWeek}" data-bweek="${w}"><b>Week ${i + 1}</b><small>${L.length ? esc(md(L[0])) + ' to ' + esc(md(L[L.length - 1])) : 'Spare briefs'}${w === cur ? ' · Now' : ''}</small></button>`; }).join('')}</div>` : '';
+  const h = `<div class="top"><div><h1>${n ? 'Week ' + n + ' briefs' : 'Briefs'}</h1><p>Two videos a day: one short and one long. New briefs land every Sunday for the week ahead.</p></div>${wk.length ? `<button class="btn sm" data-pdf="${esc(briefWeek)}">Download week ${n} as a PDF</button>` : ''}</div>`;
   const card = (x, tag) => `<button class="fcard" data-script="${esc(x.id)}">
-    <div class="hd"><span><span class="num">${esc(tag)}</span><span class="ttl">${esc((part(x) || {}).name || x.title)}</span></span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}</div>
-    <div class="bd">${esc(x.hook)}<br><span class="chip">${esc(fmt(x.format) || x.format || 'Brief')}</span></div>
+    <div class="hd"><span><span class="num">${esc(tag)}</span><span class="ttl">${esc((partOf(x) || {}).name || x.title)}</span></span>${H.checks['s:' + x.id] ? '<span class="badge active">Filmed</span>' : ''}</div>
+    <div class="bd">${esc(x.hook)}<br><span class="chip">${esc((H.formats.find(f => f.id === x.format) || {}).name || x.format || 'Brief')}</span></div>
     <div class="ft"><span>${esc(x.length || '')}</span><span class="open">Open →</span></div></button>`;
-  const days = {}; wk.forEach(x => { const p = part(x); if (p) (days[p.day] = days[p.day] || []).push(x); });
-  const loose = wk.filter(x => !part(x));
+  const days = {}; wk.forEach(x => { const p = partOf(x); if (p) (days[p.day] = days[p.day] || []).push(x); });
+  const loose = wk.filter(x => !partOf(x));
+  const liveDay = d => briefsOn(addDays(base, d - 1)).some(x => x.week_start === briefWeek), order = Object.keys(days).sort((a, b) => a - b);
+  const dayHd = d => { const dt = addDays(base, d - 1); return `${esc(wdName(dt))}, ${esc(md(dt))}${dt === s.t ? ' · Today' : ''}`; };
+  const grid = (L, d) => `<div class="grid2">${L.sort(byKind).map(x => card(x, partOf(x).kind === 'short' ? 'Short' : 'Long')).join('')}</div>`;
+  const spare = order.filter(d => !liveDay(+d));
   const list = !wk.length ? `<div class="card"><p class="muted">This week's briefs are not up yet. They land every Sunday.</p></div>`
-    : Object.keys(days).sort((a, b) => a - b).map(d => `<div class="eyebrow" style="margin-top:22px">Day ${d} · one short, one long</div><div class="grid2">${days[d].sort((a, b) => (part(a).kind === 'short' ? 0 : 1) - (part(b).kind === 'short' ? 0 : 1)).map(x => card(x, part(x).kind === 'short' ? 'Short' : 'Long')).join('')}</div>`).join('')
+    : order.filter(d => liveDay(+d)).map(d => `<div class="eyebrow" style="margin-top:22px">${dayHd(+d)}</div>${grid(days[d])}`).join('')
+      + (spare.length ? `<div class="eyebrow" style="margin-top:22px">Spare briefs · use them any time</div>${grid([].concat(...spare.map(d => days[d])))}` : '')
       + (loose.length ? `<div class="grid2" style="margin-top:22px">${loose.map((x, i) => card(x, pad2(i + 1))).join('')}</div>` : '');
-  return h + list + weekFormats(wk);
+  return h + tabs + list + weekFormats(wk);
+}
+
+/* A real PDF of one week's briefs, built in the page: nothing is uploaded and nothing needs installing.
+   Plain text in Helvetica, wrapped with the font's own character widths (32 to 126, per 1000 units). */
+const PDFW = '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+const PDFWB = '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
+function briefsPdf(w) {
+  const wk = H.scripts.filter(x => x.week_start === w); if (!wk.length) return '';
+  const n = weeksOf().indexOf(w) + 1, base = weekBase(w), L = liveDates(w);
+  const enc = ch => { const c = ch.codePointAt(0); return c >= 32 && c <= 126 ? c : ({ 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151, 8230: 133 })[c] || (c >= 160 && c <= 255 ? c : 0); };
+  const bytes = str => [...String(str)].map(enc).filter(Boolean);
+  const cw = (c, bold) => c >= 32 && c <= 126 ? (bold ? PDFWB : PDFW)[c - 32] : c === 149 ? 350 : c === 145 || c === 146 || c === 183 ? 278 : 556;
+  const width = (str, size, bold) => bytes(str).reduce((a, c) => a + cw(c, bold), 0) * size / 1000;
+  const hex = str => '<' + bytes(str).map(c => c.toString(16).padStart(2, '0')).join('') + '>';
+  const PW = 612, PH = 792, M = 56, INK = '0.13 0.13 0.15', GREY = '0.42 0.42 0.47', PURPLE = '0.43 0.25 0.85', pages = [];
+  let ops = [], annots = [], y = PH - M;
+  const flip = () => { pages.push({ ops: ops.join('\n'), annots }); ops = []; annots = []; y = PH - M; };
+  const need = h => { if (y - h < M + 6) flip(); };
+  const text = (str, o) => { o = o || {}; const size = o.size || 10.5, bold = !!o.bold, x = M + (o.indent || 0), max = PW - M - x, lead = size * 1.42; let firstLine = true;
+    String(str == null ? '' : str).split('\n').forEach(par => { let line = [];
+      const put = () => { if (!line.length) return; need(lead); y -= lead; const s = line.join(' ');
+        if (firstLine && o.mark) ops.push(`BT /F1 ${size} Tf ${GREY} rg ${(x - (o.markw || 12)).toFixed(2)} ${y.toFixed(2)} Td ${hex(o.mark)} Tj ET`);
+        ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${o.color || INK} rg ${x.toFixed(2)} ${y.toFixed(2)} Td ${hex(s)} Tj ET`);
+        if (o.uri) annots.push({ r: [x, y - 2, x + width(s, size, bold), y + size], uri: o.uri });
+        firstLine = false; line = []; };
+      par.split(/\s+/).filter(Boolean).forEach(wd => { if (line.length && width(line.concat(wd).join(' '), size, bold) > max) put(); line.push(wd); });
+      put(); });
+    y -= o.gap || 0; };
+  const label = t => { y -= 5; need(30); text(t.toUpperCase(), { size: 7.5, bold: true, color: GREY, gap: 1 }); };
+  text('PEP AI CREATOR BRIEFS', { size: 8.5, bold: true, color: PURPLE, gap: 2 });
+  text(`Week ${n}${L.length ? ': ' + md(L[0]) + ' to ' + md(L[L.length - 1]) : ''}`, { size: 21, bold: true, gap: 3 });
+  text(`${H.creator.name ? H.creator.name + ' · ' : ''}Two videos a day: one short and one long. Each video goes on Instagram, TikTok and Facebook.`, { color: GREY, gap: 6 });
+  const days = {}; wk.forEach(x => { const p = partOf(x); (days[p ? p.day : 99] = days[p ? p.day : 99] || []).push(x); });
+  Object.keys(days).sort((a, b) => a - b).forEach(d => {
+    const dt = +d === 99 ? '' : addDays(base, d - 1), live = dt && briefsOn(dt).some(x => x.week_start === w);
+    need(150); y -= 12; ops.push(`0.82 0.82 0.86 RG 0.7 w ${M} ${y.toFixed(2)} m ${PW - M} ${y.toFixed(2)} l S`); y -= 4;
+    text(live ? `${wdName(dt)}, ${md(dt)}` : +d === 99 ? 'More briefs' : `Spare briefs, set ${d}: use them any time`, { size: 15, bold: true, color: PURPLE, gap: 4 });
+    days[d].sort((a, b) => partOf(a) && partOf(b) ? byKind(a, b) : 0).forEach(x => {
+      const p = partOf(x), f = H.formats.find(f => f.id === x.format), B = briefParts(x), ex = f ? vids(f.video_url) : [];
+      need(110); y -= 6;
+      text(p ? `${p.kind === 'short' ? 'Short' : 'Long'}: ${p.name}` : x.title, { size: 12.5, bold: true });
+      text([(f && f.name) || x.format, x.length].filter(Boolean).join(' · '), { size: 9, color: GREY, gap: 2 });
+      if (x.hook) { label('Hook'); text(x.hook, { size: 11.5, bold: true }); }
+      if (B.how.length) { label('How to film it'); B.how.forEach(l => text(l)); }
+      if (B.intro || B.pts.length) { label('Brief'); if (B.intro) text(B.intro, { color: GREY }); B.pts.forEach((l, i) => text(l, { indent: 16, mark: (i + 1) + '.', markw: 16, gap: 2 })); }
+      if (B.sound) { label('Sound'); text(B.sound); }
+      if (x.caption) { label('Caption'); text(x.caption); }
+      if (B.rules.length) { label('Rules'); B.rules.forEach(l => text(l, { indent: 10, mark: '•', markw: 10, size: 9.5, color: GREY })); }
+      if (ex.length) { label('Example video'); text(ex[0][0], { size: 9.5, color: '0.2 0.35 0.85', uri: ex[0][0] }); }
+      y -= 8;
+    });
+  });
+  flip();
+  const objs = [], add = o => objs.push(o);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  pages.forEach((pg, i) => {
+    const stream = pg.ops + `\nBT /F1 8 Tf ${GREY} rg ${M} 32 Td ${hex(`Pep AI creator briefs · Week ${n} · Page ${i + 1} of ${pages.length}`)} Tj ET`;
+    const cid = add(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+    const an = pg.annots.map(a => add(`<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${a.r.map(v => v.toFixed(2)).join(' ')}] /A << /S /URI /URI ${hex(a.uri)} >> >>`));
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R${an.length ? ' /Annots [' + an.map(k => k + ' 0 R').join(' ') + ']' : ''} >>`));
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  let out = '%PDF-1.4\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  return out + `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+}
+function downloadBriefs(w) {
+  const out = briefsPdf(w); if (!out) return;
+  const u = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) u[i] = out.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })), a = document.createElement('a');
+  a.href = url; a.download = `Pep AI briefs week ${weeksOf().indexOf(w) + 1}.pdf`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); toast('Downloading your briefs');
 }
 
 // The formats behind this week's scripts, each with its example video. Falls back to every format when no script names one.
@@ -611,14 +777,7 @@ function openFormat(id) {
 function openScript(id) {
   const x = H.scripts.find(s => s.id === id); if (!x) return;
   const f = H.formats.find(f => f.id === x.format), url = safeUrl(x.doc_url);
-  // The brief is stored as four text fields; split them into clear parts so the pop up reads top to bottom.
-  const showL = lines(x.show).filter(l => !/^Format:/i.test(l)), sl = showL.filter(l => /^Sound/i.test(l)).join(' '), sname = sl.replace(/^Sound[^:]*:\s*/i, '');
-  const sound = !sl ? '' : /none needed/i.test(sl) ? sname.charAt(0).toUpperCase() + sname.slice(1) : (/quiet/i.test(sl) ? 'Keep it quiet under your voice. ' : '') + 'Pick one: ' + sname;
-  const how = showL.filter(l => !/^Sound/i.test(l));
-  const [bodyRaw, rulesRaw] = String(x.script || '').split(/\n\s*Rules:\s*/i);
-  const bl = lines(bodyRaw), intro = bl.length && !/^•/.test(bl[0]) ? bl[0] : '', pts = bl.slice(intro ? 1 : 0).map(l => l.replace(/^•\s*/, '')).filter(l => l !== x.hook);
-  const rules = String(rulesRaw || '').split(/\.\s+/).map(r => r.replace(/\.$/, '').trim()).filter(Boolean).map(r => r.charAt(0).toUpperCase() + r.slice(1));
-  const copyBrief = [x.hook].concat(pts).join('\n');
+  const { sound, how, intro, pts, rules, copy: copyBrief } = briefParts(x);
   openModal(`<header><div><h3>${esc(x.title)}</h3><p>${esc((f && f.name) || x.format || '')}${x.length ? ' · ' + esc(x.length) : ''}</p></div><button class="x" data-close aria-label="Close">✕</button></header>
     <div class="body brief">
     ${x.hook ? `<div class="sec" style="margin-top:0">Hook<button data-copyall="${esc(x.hook)}">Copy</button></div><div class="hookbig">${esc(x.hook)}</div>` : ''}
@@ -635,7 +794,7 @@ function openScript(id) {
 
 function render() {
   const s = status(), c = H.creator;
-  const body = view === 'scripts' ? viewScripts(s) : PAGES[view] ? PAGES[view]() : paceBanner(s) + stages() + approvalHero() + statsCard() + cycleCard() + viewToday(s) + topVideos() + bestVideos() + (ADMIN ? postLog() : '');
+  const body = view === 'scripts' ? viewScripts(s) : PAGES[view] ? PAGES[view]() : (s.phase === 'posting' ? `<div id="wkbox">${weekBox(s)}</div>` : viewToday(s)) + statsCard() + cycleCard() + topVideos() + bestVideos() + (ADMIN ? postLog() : '');
   const at = c.instagram || c.handle;
   const navBtns = VIEWS.map(([k, l]) => `<button data-view="${k}" ${view === k ? 'aria-current="page"' : ''}>${ICON[k]}<span>${l}</span></button>`).join('');
   const mainHtml = `<div class="mobhead"><div class="logo" style="padding:0"><img src="${LOGO}" alt="Pep AI" width="87" height="24"><em>Hub</em></div><span>${esc(c.name)} · <button data-logout>Log out</button></span></div>
@@ -709,7 +868,7 @@ function adminRosterCore(t) {
     if (s.phase === 'posting') return `<b>${s.posted}</b> / ${s.target} posted<div class="mini"><i style="width:${Math.min(100, s.posted / s.target * 100)}%"></i></div>`;
     return '<span class="muted">Not started</span>'; };
   const filmed = x => { const wk = x.h.scripts.filter(z => z.week_start === weekStart(t)); return wk.length ? `${wk.filter(z => x.r.checks['s:' + z.id]).length} / ${wk.length}` : '<span class="muted">none up</span>'; };
-  return head('All creators', 'Week of ' + esc(nice(weekStart(t))) + '. Click a creator to open their hub and see their links.', behindN ? ['warn', behindN + ' behind'] : ['ok', 'Nobody behind']) +
+  return head('All creators', 'Week of ' + esc(nice(weekMon(t))) + '. Click a creator to open their hub and see their links.', behindN ? ['warn', behindN + ' behind'] : ['ok', 'Nobody behind']) +
     `<div class="stats">${stat('Creators', String(rows.length), `${posting.length} posting, ${warm} warming up`)}${stat('Posted this week', `${sum('posted')}<small> / ${sum('target')}</small>`, 'All creators')}${stat('Posted today', `${posting.reduce((n, x) => n + x.s.perDay - x.s.todayLeft, 0)}<small> / ${sum('perDay')}</small>`, 'So far')}${stat('Behind pace', String(behindN), behindN ? 'Creators short since their first posting day' : 'Nobody short')}</div>
     <div class="eyebrow row">Roster<button class="btn sm" data-editcreator="">Add creator</button></div>
     <div class="tblwrap"><table class="tbl"><thead><tr><th>Creator</th><th>Code</th><th>Status</th><th>Since first post</th><th>This week</th><th>Today</th><th>Briefs filmed</th><th>Last active</th><th></th></tr></thead><tbody>
@@ -809,13 +968,17 @@ async function unpost(k) {
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k) toggle(k, e.target); });
 document.addEventListener('click', e => {
   if (e.target.id === 'scrim') return closeModal();
-  const t = e.target.closest('[data-fmt],[data-cal],[data-calnav],[data-note],[data-review],[data-logout],[data-del],[data-unpost],[data-editcreator],[data-edit],[data-aview],[data-creator],[data-back],[data-view],[data-format],[data-script],[data-copy],[data-copyall],[data-close]');
+  const t = e.target.closest('[data-gday],[data-wk],[data-bweek],[data-pdf],[data-fmt],[data-cal],[data-calnav],[data-note],[data-review],[data-logout],[data-del],[data-unpost],[data-editcreator],[data-edit],[data-aview],[data-creator],[data-back],[data-view],[data-format],[data-script],[data-copy],[data-copyall],[data-close]');
   if (!t) return;
   if ('logout' in t.dataset) return go(() => { store.del('pepai_hub_code'); store.del('pepai_hub_data'); H = null; ADMIN = null; BOOT.code = ''; view = 'today'; aview = 'roster'; closeModal(); gate('You are logged out. Enter your code to come back in.'); });
   if ('del' in t.dataset) return removeIt(t);
   if (t.dataset.unpost) return unpost(t.dataset.unpost);
   if (t.dataset.editcreator != null) return openCreator(t.dataset.editcreator);
   if (t.dataset.fmt) return openFmt(t.dataset.fmt);
+  if (t.dataset.gday) { const k = 'd:' + t.dataset.gday; openSet.add(k); $('#wkbox').innerHTML = weekBox(status()); const el = document.querySelector(`[data-open="${k}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (t.dataset.wk) { wkOff += +t.dataset.wk; $('#wkbox').innerHTML = weekBox(status()); return; }
+  if (t.dataset.bweek) { briefWeek = t.dataset.bweek; render(); return; }
+  if (t.dataset.pdf) return downloadBriefs(t.dataset.pdf);
   if (t.dataset.cal) { calDay = t.dataset.cal; $('#cal').innerHTML = calInner(); return; }
   if (t.dataset.calnav) { const p = parse(calMonth + '-01'); p.setMonth(p.getMonth() + +t.dataset.calnav); calMonth = iso(p).slice(0, 7); $('#cal').innerHTML = calInner(); return; }
   if (t.dataset.note) return openNote(t.dataset.note);
