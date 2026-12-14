@@ -125,6 +125,12 @@
   .btn:hover{filter:brightness(1.12)} .btn:active{transform:scale(.98)}
   .x{transition:background .2s,color .2s,transform .3s var(--ease)} .x:hover{background:var(--card2);color:var(--fg);transform:rotate(90deg)}
   .tbl tbody tr{transition:background .2s}
+  .pace{display:flex;align-items:center;gap:16px;border-radius:var(--r);padding:16px 20px;margin-bottom:20px;border:1px solid var(--line);background:var(--card)}
+  .pace em{font-style:normal;font-size:30px;font-weight:700;letter-spacing:-1px;min-width:40px;text-align:center;line-height:1}
+  .pace b{display:block;font-size:17px;font-weight:700;letter-spacing:-.2px} .pace span{display:block;color:var(--fg2);font-size:13.5px;margin-top:3px;line-height:1.45}
+  .pace.ok{background:var(--ok-soft);border-color:rgba(74,222,128,.25)} .pace.ok em,.pace.ok b{color:var(--ok)}
+  .pace.warn{background:var(--warn-soft);border-color:rgba(251,191,36,.3)} .pace.warn em,.pace.warn b{color:var(--warn)}
+  .pace.bad{background:var(--bad-soft);border-color:rgba(240,135,122,.35)} .pace.bad em,.pace.bad b{color:var(--bad)}
   .preview{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:16px}
   .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,10px);background:#fff;color:#111;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s,transform .4s var(--ease);pointer-events:none;z-index:30}
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -357,7 +363,12 @@ function status(h) {
   let posted = 0, behind = 0;
   for (let d = from; d <= t; d = addDays(d, 1)) vids.forEach(v => { if (isUp(d, v)) posted++; else if (d !== t) { behind++; missed.push({ d, v }); } });
   const todayLeft = vids.filter(v => !isUp(t, v)).length;
-  return { phase: 'posting', t, dayNum, perDay, we, target, vids, posted, behind, todayLeft, missed };
+  /* Running pace since the first posting day, carried across weeks: everything due before today against every video posted so far.
+     A late or extra video counts the same as an on-time one, so posting more than the daily number catches a creator up. */
+  let got = 0;
+  for (let d = firstPost; d <= t; d = addDays(d, 1)) for (let n = 1; n <= 4; n++) if (P[`${d}:v${n}`] || h.checks[`p:${d}:v${n}`]) got++;
+  const due = diff(t, firstPost) * perDay, pace = { since: firstPost, due, posted: got, behind: Math.max(0, due - got), need: Math.max(0, due + perDay - got) };
+  return { phase: 'posting', t, dayNum, perDay, we, target, vids, posted, behind, todayLeft, missed, pace };
 }
 // This week's scripts; until a new week is posted, the latest week stays up.
 const weekScripts = t => { const w = weekStart(t), now = H.scripts.filter(s => s.week_start === w); if (now.length) return now;
@@ -365,6 +376,16 @@ const weekScripts = t => { const w = weekStart(t), now = H.scripts.filter(s => s
 
 function head(title, sub, pill) {
   return `<div class="top"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${pill ? `<span class="pill ${pill[0]}">${esc(pill[1])}</span>` : ''}</div>`;
+}
+
+/* The first thing on Home once posting has started: on pace or how many videos behind, counted from the first posting day. */
+function paceBanner(s) {
+  if (s.phase !== 'posting') return '';
+  const p = s.pace, n = p.behind, who = ADMIN ? esc((H.creator.name || 'This creator').split(' ')[0]) + ' is' : 'You are', vid = k => k + ' video' + (k === 1 ? '' : 's');
+  const sofar = p.due ? `${p.posted} of ${p.due} posted since ${esc(nice(p.since))}, at ${s.perDay} a day.` : 'First posting day.';
+  if (!n) return `<div class="pace ok"><em>✓</em><div><b>${who} on pace</b><span>${p.posted > p.due && p.due ? `${p.posted} posted, ${p.due} were due before today.` : sofar} ${p.need ? `${p.need} to post today.` : 'Done for today.'}</span></div></div>`;
+  const fix = p.need <= s.perDay + 2 ? `Post ${p.need} today to be fully caught up.` : `Every extra video counts: one extra a day closes the gap in ${n} days.`;
+  return `<div class="pace ${n > s.perDay * 2 ? 'bad' : 'warn'}"><em>${n}</em><div><b>${who} ${vid(n)} behind pace</b><span>${sofar} ${fix}</span></div></div>`;
 }
 
 function viewToday(s) {
@@ -381,13 +402,13 @@ function viewToday(s) {
       <div class="bar"><i style="width:${s.all.length ? s.done / s.all.length * 100 : 0}%"></i></div>
       <div class="eyebrow">Today</div><div class="card">${s.late.map(x => step('w:' + x.key, x.text, 'From day ' + x.day)).join('')}${s.todays.map(x => step('w:' + x.key, x.text)).join('') || '<p class="muted">Nothing listed for today.</p>'}</div>`;
   }
-  const st = s.behind > 0 ? [s.behind > s.perDay * 2 ? 'bad' : 'warn', `Behind by ${s.behind}`] : s.todayLeft === 0 ? ['ok', 'On track, done for today'] : ['info', `On track, ${s.todayLeft} to post today`];
+  const pb = s.pace.behind, st = pb > 0 ? [pb > s.perDay * 2 ? 'bad' : 'warn', `Behind by ${pb}`] : s.todayLeft === 0 ? ['ok', 'On track, done for today'] : ['info', `On track, ${s.todayLeft} to post today`];
   const wk = weekScripts(s.t), filmed = wk.filter(x => H.checks['s:' + x.id]).length;
   return head('This week', `${s.perDay} videos a day, each posted to Instagram, TikTok and Facebook.`, st) +
-    `<div class="stats">${stat('Posted this week', `${s.posted}<small> / ${s.target}</small>`, `${Math.max(0, s.target - s.posted)} to go`)}${stat('Today', `${s.perDay - s.todayLeft}<small> / ${s.perDay}</small>`, s.todayLeft ? 'Still to post' : 'Done')}${stat('Behind', String(s.behind), s.behind ? 'Catch up this week' : 'Nothing missed')}${stat('Briefs filmed', `${filmed}<small> / ${wk.length}</small>`, `Week ends ${nice(s.we)}`)}</div>
+    `<div class="stats">${stat('Posted this week', `${s.posted}<small> / ${s.target}</small>`, `${Math.max(0, s.target - s.posted)} to go`)}${stat('Today', `${s.perDay - s.todayLeft}<small> / ${s.perDay}</small>`, s.todayLeft ? 'Still to post' : 'Done')}${stat('Behind', String(pb), pb ? 'Since ' + nice(s.pace.since) : 'Nothing missed')}${stat('Briefs filmed', `${filmed}<small> / ${wk.length}</small>`, `Week ends ${nice(s.we)}`)}</div>
     <div class="bar"><i style="width:${Math.min(100, s.posted / s.target * 100)}%"></i></div>
     <div class="eyebrow">Today</div><div class="card">${s.vids.map((v, i) => slot(s.t, v, 'Video ' + (i + 1))).join('')}</div>
-    ${s.missed.length ? `<div class="eyebrow">Catch up from earlier this week</div><div class="card">${s.missed.map(m => slot(m.d, m.v, nice(m.d) + ', video ' + m.v.slice(1))).join('')}</div>` : ''}`;
+    ${s.missed.length && pb > 0 && !H.creator.linked ? `<div class="eyebrow">Catch up from earlier this week</div><div class="card">${s.missed.map(m => slot(m.d, m.v, nice(m.d) + ', video ' + m.v.slice(1))).join('')}</div>` : ''}`;
 }
 
 // One video. Creators linked to SideShift are counted on their own once the video is live; everyone else pastes the link.
@@ -420,7 +441,7 @@ function statsCard() {
   const s = H.stats || {}, n = k => +s[k] || 0, has = n('views') > 0;
   return `<div class="eyebrow">Your numbers</div><div class="stats">${stat('Views', esc(views(n('views'))), n('posts') + ' video' + (n('posts') === 1 ? '' : 's') + ' counted')}${stat('Likes', esc(views(n('likes'))), 'All videos')}${stat('Comments', esc(views(n('comments'))), 'All videos')}${stat('Shares', esc(views(n('shares'))), 'All videos')}</div>
     <div class="stats three" style="margin-top:12px">${stat('Your engagement rate', has ? pct(n('er')) : 'n/a', 'Likes, comments and shares per view')}${stat('Your highest video', has ? pct(n('best')) : 'n/a', 'Best engagement rate on one video')}${stat('Campaign average', n('campaign') > 0 ? pct(n('campaign')) : 'n/a', 'All creators, ' + n('campaignPosts') + ' video' + (n('campaignPosts') === 1 ? '' : 's'))}</div>
-    ${has ? '' : '<p class="muted" style="margin:10px 4px 0;font-size:13px">These fill in on their own once your videos are live. Numbers refresh at noon and midnight.</p>'}`;
+    ${has ? '' : '<p class="muted" style="margin:10px 4px 0;font-size:13px">These fill in on their own once your videos are live. Numbers refresh through the day.</p>'}`;
 }
 function bestVideos() {
   const B = H.best || [], app = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' };
@@ -614,7 +635,7 @@ function openScript(id) {
 
 function render() {
   const s = status(), c = H.creator;
-  const body = view === 'scripts' ? viewScripts(s) : PAGES[view] ? PAGES[view]() : stages() + approvalHero() + statsCard() + cycleCard() + viewToday(s) + topVideos() + bestVideos() + (ADMIN ? postLog() : '');
+  const body = view === 'scripts' ? viewScripts(s) : PAGES[view] ? PAGES[view]() : paceBanner(s) + stages() + approvalHero() + statsCard() + cycleCard() + viewToday(s) + topVideos() + bestVideos() + (ADMIN ? postLog() : '');
   const at = c.instagram || c.handle;
   const navBtns = VIEWS.map(([k, l]) => `<button data-view="${k}" ${view === k ? 'aria-current="page"' : ''}>${ICON[k]}<span>${l}</span></button>`).join('');
   const mainHtml = `<div class="mobhead"><div class="logo" style="padding:0"><img src="${LOGO}" alt="Pep AI" width="87" height="24"><em>Hub</em></div><span>${esc(c.name)} · <button data-logout>Log out</button></span></div>
@@ -677,24 +698,25 @@ function approvalBoard() {
 function adminRosterCore(t) {
   const rows = ADMIN.roster.map(r => { const h = hubOf(r), s = status(h); return { r, h, s }; });
   const posting = rows.filter(x => x.s.phase === 'posting'), sum = k => posting.reduce((n, x) => n + x.s[k], 0);
-  const behindN = posting.filter(x => x.s.behind > 0).length, warm = rows.filter(x => x.s.phase === 'warmup').length;
+  const behindN = posting.filter(x => x.s.pace.behind > 0).length, warm = rows.filter(x => x.s.phase === 'warmup').length;
   const phase = x => { const s = x.s;
     if (s.phase === 'unset') return ['info', 'No start date']; if (s.phase === 'soon') return ['info', 'Starts ' + nice(x.r.start_date)];
     if (s.phase === 'warmup') return [s.late.length ? 'warn' : 'ok', `Warm up day ${s.dayNum} of ${WARMUP_DAYS}`];
-    return s.behind > 0 ? [s.behind > s.perDay * 2 ? 'bad' : 'warn', `Behind by ${s.behind}`] : ['ok', 'On track']; };
+    return s.pace.behind > 0 ? [s.pace.behind > s.perDay * 2 ? 'bad' : 'warn', `Behind by ${s.pace.behind}`] : ['ok', 'On pace']; };
+  const since = x => x.s.phase === 'posting' ? `<b>${x.s.pace.posted}</b> / ${x.s.pace.due} due<div class="mini"><i style="width:${x.s.pace.due ? Math.min(100, x.s.pace.posted / x.s.pace.due * 100) : 100}%"></i></div>` : '<span class="muted">n/a</span>';
   const prog = x => { const s = x.s;
     if (s.phase === 'warmup') return `<b>${s.done}</b> / ${s.all.length} steps<div class="mini"><i style="width:${s.all.length ? s.done / s.all.length * 100 : 0}%"></i></div>`;
     if (s.phase === 'posting') return `<b>${s.posted}</b> / ${s.target} posted<div class="mini"><i style="width:${Math.min(100, s.posted / s.target * 100)}%"></i></div>`;
     return '<span class="muted">Not started</span>'; };
   const filmed = x => { const wk = x.h.scripts.filter(z => z.week_start === weekStart(t)); return wk.length ? `${wk.filter(z => x.r.checks['s:' + z.id]).length} / ${wk.length}` : '<span class="muted">none up</span>'; };
   return head('All creators', 'Week of ' + esc(nice(weekStart(t))) + '. Click a creator to open their hub and see their links.', behindN ? ['warn', behindN + ' behind'] : ['ok', 'Nobody behind']) +
-    `<div class="stats">${stat('Creators', String(rows.length), `${posting.length} posting, ${warm} warming up`)}${stat('Posted this week', `${sum('posted')}<small> / ${sum('target')}</small>`, 'All creators')}${stat('Posted today', `${posting.reduce((n, x) => n + x.s.perDay - x.s.todayLeft, 0)}<small> / ${sum('perDay')}</small>`, 'So far')}${stat('Behind', String(behindN), behindN ? 'Creators with missed videos' : 'Nothing missed')}</div>
+    `<div class="stats">${stat('Creators', String(rows.length), `${posting.length} posting, ${warm} warming up`)}${stat('Posted this week', `${sum('posted')}<small> / ${sum('target')}</small>`, 'All creators')}${stat('Posted today', `${posting.reduce((n, x) => n + x.s.perDay - x.s.todayLeft, 0)}<small> / ${sum('perDay')}</small>`, 'So far')}${stat('Behind pace', String(behindN), behindN ? 'Creators short since their first posting day' : 'Nobody short')}</div>
     <div class="eyebrow row">Roster<button class="btn sm" data-editcreator="">Add creator</button></div>
-    <div class="tblwrap"><table class="tbl"><thead><tr><th>Creator</th><th>Code</th><th>Status</th><th>This week</th><th>Today</th><th>Briefs filmed</th><th>Last active</th><th></th></tr></thead><tbody>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Creator</th><th>Code</th><th>Status</th><th>Since first post</th><th>This week</th><th>Today</th><th>Briefs filmed</th><th>Last active</th><th></th></tr></thead><tbody>
     ${rows.map((x, i) => { const p = phase(x), at = x.r.instagram || x.r.handle; return `<tr data-creator="${i}"><td><b>${esc(x.r.name)}</b><small>${at ? '@' + esc(at) : 'no handle yet'}</small></td><td>${esc(x.r.code)}</td>
-      <td><span class="pill ${p[0]}">${esc(p[1])}</span></td><td>${prog(x)}</td>
+      <td><span class="pill ${p[0]}">${esc(p[1])}</span></td><td>${since(x)}</td><td>${prog(x)}</td>
       <td>${x.s.phase === 'posting' ? `${x.s.perDay - x.s.todayLeft} / ${x.s.perDay}` : '<span class="muted">n/a</span>'}</td><td>${filmed(x)}</td>
-      <td>${x.r.last ? esc(nice(x.r.last)) : '<span class="muted">never</span>'}</td><td><button class="edit" data-editcreator="${esc(x.r.code)}">Edit</button></td></tr>`; }).join('') || '<tr><td colspan="8" class="muted">No creators yet.</td></tr>'}
+      <td>${x.r.last ? esc(nice(x.r.last)) : '<span class="muted">never</span>'}</td><td><button class="edit" data-editcreator="${esc(x.r.code)}">Edit</button></td></tr>`; }).join('') || '<tr><td colspan="9" class="muted">No creators yet.</td></tr>'}
     </tbody></table></div>`;
 }
 function adminList(tab) {
